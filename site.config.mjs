@@ -40,7 +40,7 @@ export const games = [
   {
     slug: "pxb-duel",
     title: "PXB Duel",
-    url: "https://pxb-duel.onrender.com",
+    url: "https://pxb.lefttohang.com",
     image: "pxb-duel",
     alt: "A paintball player sprinting up a green speedball field toward camouflage bunkers, with a crowd in the stands",
     text: "Speedball paintball in 3D. Break from the start box, get to your bunker and snap shoot your way up the field. First to three rounds wins.",
