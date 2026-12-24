@@ -22,11 +22,13 @@ export const site = {
 
 export const games = [
   {
-    slug: "rc-sim-club",
-    title: "RC Sim Club",
+    slug: "rpm-rc",
+    title: "RPM RC",
+    // Shown in place of the name when set. Use the version for dark backgrounds.
+    logo: "img/rpm-rc-logo.svg",
     // When the domain exists, change this to https://rc.yourdomain.com
     url: "https://rc-sim-club.onrender.com",
-    image: "rc-sim-club",
+    image: "rpm-rc",
     alt: "A driver's hands on a radio controller, looking over an indoor clay track with five buggies on the start line",
     text: "Race 1/10 scale electric buggies on indoor clay. The track cuts up as you drive it, and you can paint your own shell in the pits.",
     facts: [

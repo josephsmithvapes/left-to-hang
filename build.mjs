@@ -128,7 +128,7 @@ if (!preview)
     mkdirSync(dir, { recursive: true });
     writeFileSync(new URL("index.html", dir), page({
       title: `${g.title}, starting`, base: "../../",
-      body: `<main class="wait"><h1>${esc(g.title)}</h1><p id="say" role="status">Opening the game.</p><a class="play" id="go" href="${g.url}" hidden>Open ${esc(g.title)}</a><noscript><a class="play" href="${g.url}">Open ${esc(g.title)}</a></noscript></main>
+      body: `<main class="wait"><h1>${g.logo ? `<img src="../../${g.logo}" alt="${esc(g.title)}">` : esc(g.title)}</h1><p id="say" role="status">Opening the game.</p><a class="play" id="go" href="${g.url}" hidden>Open ${esc(g.title)}</a><noscript><a class="play" href="${g.url}">Open ${esc(g.title)}</a></noscript></main>
 <script>
 ${read("src/wait.js")}</script>`,
     }));
