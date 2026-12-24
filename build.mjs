@@ -99,11 +99,23 @@ ${websites.map((w) => `    <li><a href="${w.url}">${pic(w.image, `The ${w.title}
 ${read("src/swing.js")}</script>`,
 });
 
+// Other designs being tried out: npm run build -- preview flyer (or note, screen)
+const trial = ["flyer", "note", "screen"].find((d) => process.argv.includes(d));
+let index = home;
+if (trial) {
+  const d = (await import(`./src/designs/${trial}.mjs`)).default({ esc, brand, games, websites, playLink, logo, logoOneLine, pyramid, pic });
+  index = page({
+    title: brand.name,
+    head: `<meta name="claude:search" content="A trial design for the ${esc(brand.name)} site, a portfolio and game hub. Open two browser games to play, look through website projects, and see where videos will go.">\n<style>${d.css}</style>\n`,
+    body: d.body + (d.script ? `\n<script>\n${d.script}\n</script>` : ""),
+  });
+}
+
 const out = new URL("dist/", import.meta.url);
 rmSync(out, { recursive: true, force: true });
 cpSync(new URL("public/", import.meta.url), out, { recursive: true });
 writeFileSync(new URL("style.css", out), css);
-writeFileSync(new URL("index.html", out), home);
+writeFileSync(new URL("index.html", out), index);
 if (!preview)
   for (const g of games) {
     const dir = new URL(`play/${g.slug}/`, out);

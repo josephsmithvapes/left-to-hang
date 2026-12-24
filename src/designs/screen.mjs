@@ -1,0 +1,81 @@
+// Full screen: one piece of work at a time, with a rail underneath to move between them.
+const grounds = { bccb: ["#e8e3d3", "#000"], somebodystolethat: ["#a81616", "#fff"], "aii-coach": ["#e2e1dc", "#000"], "emmyq-fm": ["#2b2230", "#fff"] };
+export default ({ esc, brand, games, websites, playLink, logoOneLine, pyramid }) => {
+  const items = [
+    ...games.map((g) => ({ id: g.slug, group: "Games", thumb: `<img src="img/${g.image}-800.webp" alt="">`, name: g.title, html: `<section class="slide full" id="${g.slug}" aria-label="${esc(g.title)}"><img class="bg" src="img/${g.image}.webp" alt="${esc(g.alt)}"><div class="cap"><h2>${esc(g.title)}</h2><p>${esc(g.text)}</p><div class="act"><a class="btn" href="${playLink(g)}">Play</a><span>${esc(g.facts[0][1])}.<br>${esc(g.facts[1][1])}, on a computer.</span></div></div></section>` })),
+    ...websites.map((w) => ({ id: "site-" + w.image, group: "Websites", thumb: `<img src="img/${w.image}-800.webp" alt="">`, name: w.title, html: `<section class="slide site" id="site-${w.image}" aria-label="${esc(w.title)}" style="background:${grounds[w.image][0]};color:${grounds[w.image][1]}"><div class="cap"><h2>${esc(w.title)}</h2><p>${esc(w.text)}</p><div class="act"><a class="btn" href="${w.url}">Visit</a></div></div><img class="shot" src="img/${w.image}.webp" alt="The ${esc(w.title)} home page"></section>` })),
+    { id: "videos", group: "Videos", thumb: `<span class="py">${pyramid()}</span>`, name: "Videos", html: `<section class="slide site vids" id="videos" aria-label="Videos"><div class="cap"><h2>Videos soon</h2><p>The first ones will go up here.</p></div>${pyramid()}</section>` },
+  ];
+  const groups = [...new Set(items.map((i) => i.group))];
+  return {
+    ground: "#000000",
+    css: `
+html,body{height:100%}
+body{background:#000;color:#fff;display:grid;grid-template-rows:minmax(0,1fr) auto;height:100svh;overflow:hidden}
+.brandbar{position:absolute;z-index:3;top:clamp(14px,2vw,28px);left:var(--gutter);filter:none}
+.brandbar svg{height:clamp(46px,4.600vw,72px);width:auto}
+.brandbar{transition:color .25s}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+.full .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.full::after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#0000 26%,#0000 42%,#000d 92%)}
+.full .cap{position:absolute;z-index:1;left:var(--gutter);right:var(--gutter);bottom:clamp(20px,3vw,40px)}
+.cap h2{font:400 clamp(52px,8.400vw,132px)/1 Anton,Impact,sans-serif}
+.cap p{margin-top:12px;font-size:clamp(16px,1.500vw,20px);max-width:52ch}
+.act{display:flex;align-items:center;gap:22px;margin-top:20px;font-size:15px;line-height:1.4}
+.btn{background:#fff;color:#000;font-weight:800;font-size:20px;line-height:1;padding:18px 38px;text-decoration:none;flex:none}
+.btn:hover{background:${brand.colors.red};color:#fff}
+.site{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,64px);align-items:center;padding:clamp(80px,8vw,120px) 0 clamp(20px,3vw,40px) var(--gutter)}
+.site .cap h2{font-size:clamp(40px,4.300vw,72px)}
+.site .shot{height:auto;aspect-ratio:16/10;object-fit:cover;object-position:0 0;width:100%}
+.site .btn{background:#000;color:#fff}.site .btn:hover{background:#fff;color:#000}
+.vids{background:${brand.colors.red}}
+.vids .pyramid{height:min(100%,62vh);width:auto;max-width:100%;justify-self:center}
+.rail{display:flex;gap:clamp(18px,2.400vw,36px);overflow-x:auto;scrollbar-width:none;padding:12px var(--gutter) calc(14px + env(safe-area-inset-bottom));background:#000}
+.rail::-webkit-scrollbar{display:none}
+.rail h3{font:600 14px/1 var(--text);margin-bottom:9px}
+.rail>div{flex:none}.rail h3{white-space:nowrap}
+.rail .set{display:flex;gap:8px}
+.rail button{all:unset;cursor:pointer;box-sizing:border-box;width:clamp(84px,8.600vw,132px);aspect-ratio:16/10;overflow:hidden;border:3px solid #000;outline:0 solid #fff;opacity:.62}
+.rail button[aria-current=true]{outline:3px solid #fff;outline-offset:-1px;opacity:1}
+.rail button:hover{opacity:1}
+.rail button:focus-visible{outline:3px solid #7db2ff;opacity:1}
+.rail img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.py{display:grid;place-items:center;height:100%;background:${brand.colors.red}}.py svg{height:84%;width:auto}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ .site{grid-template-columns:minmax(0,1fr);align-content:center;padding:84px var(--gutter) 24px;gap:22px}
+ .full .bg{height:74%;object-position:62% 50%}
+ .full::after{background:linear-gradient(#0009,#0000 20%,#0000 44%,#000 74%)}
+ .site .shot,.vids .pyramid{order:-1}
+ .vids .pyramid{height:auto;max-height:42vh;width:100%}
+}
+@media(max-height:480px){.rail h3{display:none}.rail button{width:72px}.full .cap p{display:none}}`,
+    body: `<main class="deck" id="deck" tabindex="0" aria-label="Work">
+<a class="brandbar logo" href="#${items[0].id}" aria-label="${esc(brand.name)}">${logoOneLine}</a>
+${items.map((i) => i.html).join("\n")}
+</main>
+<nav class="rail" aria-label="Main">${groups.map((g) => `<div><h3>${g}${g === "Videos" ? " soon" : ""}</h3><div class="set">${items.filter((i) => i.group === g).map((i) => `<button data-to="${i.id}" aria-label="${esc(i.name)}">${i.thumb}</button>`).join("")}</div></div>`).join("")}</nav>`,
+    script: `{
+  const deck = document.getElementById("deck"), slides = [...deck.querySelectorAll(".slide")], bar = document.querySelector(".brandbar");
+  const buttons = [...document.querySelectorAll(".rail button")];
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  let now = -1;
+  const go = (i) => { i = Math.max(0, Math.min(slides.length - 1, i)); deck.scrollTo({ left: slides[i].offsetLeft, behavior: calm.matches ? "auto" : "smooth" }); };
+  const mark = () => {
+    const i = Math.round(deck.scrollLeft / deck.clientWidth);
+    if (i === now) return; now = i;
+    bar.style.color = slides[i].classList.contains("full") ? "#fff" : getComputedStyle(slides[i]).color;
+    buttons.forEach((b, k) => b.setAttribute("aria-current", k === i));
+    const b = buttons[i], rail = b.closest(".rail");
+    rail.scrollTo({ left: b.getBoundingClientRect().left + rail.scrollLeft - rail.clientWidth / 2 + b.offsetWidth / 2, behavior: calm.matches ? "auto" : "smooth" });
+  };
+  buttons.forEach((b, i) => b.addEventListener("click", () => go(i)));
+  bar.addEventListener("click", (e) => { e.preventDefault(); go(0); });
+  deck.addEventListener("scroll", mark, { passive: true });
+  addEventListener("resize", () => deck.scrollTo({ left: slides[now].offsetLeft }));
+  addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); go(now + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(now - 1); } });
+  mark();
+}`,
+  };
+};
