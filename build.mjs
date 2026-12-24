@@ -10,8 +10,7 @@ const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const vars = `:root{${Object.entries(brand.colors).map(([k, v]) => `--${k}:${v}`).join(";")}}`;
 const css = vars + "\n" + read("src/style.css");
-const mark = read(brand.mark).trim();
-const logo = brand.logo ? read(brand.logo).trim() : `${mark}<span>${brand.lines.map(esc).join("<br>")}</span>`;
+const logo = read(brand.logo).trim(), logoOneLine = read(brand.logoOneLine).trim();
 const playLink = (g) => (preview ? g.url : `play/${g.slug}/`);
 const pic = (name, alt, sizes, eager) =>
   `<img src="img/${name}.webp" srcset="img/${name}-800.webp 800w, img/${name}.webp 1440w" sizes="${sizes}" alt="${esc(alt)}"${eager ? "" : ' loading="lazy"'}>`;
@@ -25,6 +24,8 @@ const page = ({ title, body, base = "", head = "" }) => `<!DOCTYPE html>
 <meta name="description" content="${esc(site.description)}">
 <meta name="theme-color" content="${brand.colors.blue}">
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${base}favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
 <link rel="stylesheet" href="${base}style.css">
 ${head}</head>
 <body>
@@ -49,7 +50,7 @@ ${site.url ? `<meta property="og:url" content="${site.url}/">\n<meta property="o
   body: `<a class="skip" href="#games">Skip to the games</a>
 <header class="wall">
   <div class="top">
-    <a class="logo" href="#top" id="top" aria-label="${esc(brand.name)}">${logo}</a>
+    <a class="logo" href="#top" id="top" aria-label="${esc(brand.name)}">${logoOneLine}</a>
     <nav aria-label="Main"><a href="#games">Games</a><a href="#websites">Websites</a><a href="#videos">Videos</a></nav>
   </div>
   <div class="beam"></div>
@@ -102,7 +103,6 @@ const out = new URL("dist/", import.meta.url);
 rmSync(out, { recursive: true, force: true });
 cpSync(new URL("public/", import.meta.url), out, { recursive: true });
 writeFileSync(new URL("style.css", out), css);
-writeFileSync(new URL("favicon.svg", out), mark.replace("currentColor", brand.colors.blue));
 writeFileSync(new URL("index.html", out), home);
 if (!preview)
   for (const g of games) {

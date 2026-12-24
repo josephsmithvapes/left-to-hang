@@ -2,12 +2,10 @@
 
 export const brand = {
   name: "Left To Hang Studios",
-  // How the name breaks when it is set as text beside the mark.
-  lines: ["Left To Hang", "Studios"],
-  // One-color SVGs that use currentColor. Replace the file to change the mark everywhere.
-  mark: "brand/mark.svg",
-  // A full logo with the name drawn in. While this is empty, the name is set as text beside the mark.
-  logo: "",
+  // One-color SVGs that use currentColor. The upside-down post is the L of "Left",
+  // so never put the word "Left" beside the logo or crop the post off.
+  logoOneLine: "brand/logo-one-line.svg",
+  logo: "brand/logo.svg",
   colors: { blue: "#14306e", red: "#b3122a", black: "#0a0a0a", white: "#ffffff" },
 };
 

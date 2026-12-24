@@ -1,6 +1,8 @@
 @font-face { font-family: "Grenze Gotisch"; src: url(fonts/grenze-gotisch-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: Archivo; src: url(fonts/archivo-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 
+@font-face { font-family: Anton; src: url(fonts/anton-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+
 :root {
   color-scheme: light;
   --display: "Grenze Gotisch", "Old English Text MT", serif;
@@ -19,16 +21,15 @@ a:hover { text-decoration-thickness: 2px; }
 h1, h2, h3, p, dl, dd { margin: 0; }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: .92; text-wrap: balance; }
 h2 { font-size: clamp(56px, 9vw, 128px); }
-/* Names of games and sites are set plain: blackletter capitals are hard to read in names like PXB. */
-h3 { font: 800 clamp(32px, 3.4vw, 48px)/1.05 var(--text); letter-spacing: -.02em; }
+/* Names of games and sites use the logo's lettering: blackletter capitals are hard to read in names like PXB. */
+h3 { font: 400 clamp(36px, 4vw, 58px)/1.1 Anton, Impact, var(--text); }
 .skip { position: absolute; left: -999px; z-index: 9; background: var(--white); color: var(--black); padding: 12px 16px; }
 .skip:focus { left: 12px; top: 12px; }
 
 /* First screen: the work hangs from one beam */
 .wall { position: relative; background: var(--blue); color: var(--white); min-height: min(100svh, 980px); padding-bottom: 56px; overflow: clip; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px var(--gutter); }
-.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 21px; line-height: 1; letter-spacing: -.01em; }
-.top .logo svg { height: 52px; width: auto; }
+.top .logo svg { height: 68px; width: auto; }
 .top nav { display: flex; gap: clamp(16px, 2.4vw, 36px); }
 .top nav a { text-decoration: none; padding: 11px 0; font-weight: 500; }
 .top nav a:hover { text-decoration: underline; }
@@ -73,7 +74,7 @@ dt { font-weight: 700; }
 .sites li:nth-child(4n + 2), .sites li:nth-child(4n + 3) { grid-column: span 5; align-self: end; }
 .sites a { text-decoration: none; display: block; }
 .sites img { aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 0; border: 1px solid #0000002e; }
-.sites h3 { margin-top: 20px; font-size: clamp(24px, 2.2vw, 32px); }
+.sites h3 { margin-top: 20px; font-size: clamp(28px, 2.6vw, 38px); }
 .sites p { margin-top: 10px; max-width: 46ch; }
 .sites a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; }
 
@@ -89,7 +90,7 @@ footer { background: var(--blue); color: var(--white); padding: clamp(64px, 7vw,
 blockquote { margin: 0; max-width: 21ch; font: 500 clamp(36px, 5vw, 72px)/1 var(--display); text-wrap: balance; }
 footer cite { display: block; margin-top: 24px; font-style: normal; }
 .end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: clamp(56px, 7vw, 96px); }
-.end .logo svg { height: 60px; width: auto; }
+.end .logo svg { height: clamp(150px, 15vw, 210px); width: auto; }
 
 /* Waiting for a game to start */
 .wait { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 24px; padding: 48px var(--gutter); background: var(--black); color: var(--white); }
@@ -105,8 +106,7 @@ footer cite { display: block; margin-top: 24px; font-style: normal; }
 @media (max-width: 680px) {
   .wall { min-height: 0; }
   .top { padding-block: 16px; gap: 12px; }
-  .logo { font-size: 16px; gap: 9px; }
-  .top .logo svg { height: 38px; }
+  .top .logo svg { height: 42px; }
   .top nav { gap: 14px; font-size: 15px; }
   .stage { gap: 0 16px; }
   .link .link { width: 92%; }
@@ -119,3 +119,7 @@ footer cite { display: block; margin-top: 24px; font-style: normal; }
   .videos div { padding-bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-width: 420px) {
+  .top .logo svg { height: 36px; }
+  .top nav { gap: 12px; font-size: 14px; }
+}
