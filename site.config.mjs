@@ -29,8 +29,7 @@ export const games = [
     // When the domain exists, change this to https://rc.yourdomain.com
     url: "https://rpm.lefttohang.com",
     image: "rpm-rc",
-    // To show a trailer, put the files in public/video/ and uncomment:
-    // trailer: { src: "video/rpm-rc-trailer.mp4", poster: "video/rpm-rc-trailer.webp" },
+    trailer: { src: "video/rpm-rc-trailer.mp4", poster: "video/rpm-rc-trailer.webp" },
     alt: "A driver's hands on a radio controller, looking over an indoor clay track with five buggies on the start line",
     text: "Race 1/10 scale electric buggies on indoor clay. The track cuts up as you drive it, and you can paint your own shell in the pits.",
     facts: [
