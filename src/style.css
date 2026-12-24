@@ -1,0 +1,121 @@
+@font-face { font-family: "Grenze Gotisch"; src: url(fonts/grenze-gotisch-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Archivo; src: url(fonts/archivo-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --display: "Grenze Gotisch", "Old English Text MT", serif;
+  --text: Archivo, "Helvetica Neue", Arial, sans-serif;
+  --gutter: clamp(20px, 4vw, 64px);
+  --beam: clamp(10px, 1.1vw, 16px);
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--white); color: var(--black); font: 400 17px/1.55 var(--text); overflow-x: clip; }
+img, svg { display: block; }
+img { width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: .92; text-wrap: balance; }
+h2 { font-size: clamp(56px, 9vw, 128px); }
+/* Names of games and sites are set plain: blackletter capitals are hard to read in names like PXB. */
+h3 { font: 800 clamp(32px, 3.4vw, 48px)/1.05 var(--text); letter-spacing: -.02em; }
+.skip { position: absolute; left: -999px; z-index: 9; background: var(--white); color: var(--black); padding: 12px 16px; }
+.skip:focus { left: 12px; top: 12px; }
+
+/* First screen: the work hangs from one beam */
+.wall { position: relative; background: var(--blue); color: var(--white); min-height: min(100svh, 980px); padding-bottom: 56px; overflow: clip; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px var(--gutter); }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 21px; line-height: 1; letter-spacing: -.01em; }
+.top .logo svg { height: 52px; width: auto; }
+.top nav { display: flex; gap: clamp(16px, 2.4vw, 36px); }
+.top nav a { text-decoration: none; padding: 11px 0; font-weight: 500; }
+.top nav a:hover { text-decoration: underline; }
+.beam { height: var(--beam); background: var(--white); }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr) minmax(0, .86fr); gap: clamp(24px, 3.4vw, 56px); padding: 0 var(--gutter); }
+.say { align-self: center; padding: 40px 0; }
+.say h1 { font-size: clamp(54px, 6.5vw, 104px); }
+.say p { margin-top: 26px; max-width: 30ch; font-size: 19px; line-height: 1.5; }
+
+.link { transform-origin: 50% 0; will-change: transform; }
+.link .link { width: 74%; margin-inline: auto; }
+.cord { width: 100%; height: var(--drop); overflow: visible; }
+.sign { display: block; background: var(--white); color: var(--black); text-decoration: none; padding: clamp(6px, .7vw, 10px); touch-action: pan-y; }
+.sign img, .sign .plate { aspect-ratio: 16 / 9; object-fit: cover; }
+.sign .plate { display: grid; place-items: center; color: var(--blue); }
+.sign .plate svg { height: 88%; width: auto; }
+.sign span { display: flex; justify-content: space-between; gap: 12px; padding: 9px 2px 1px; font-weight: 600; font-size: 15px; line-height: 1.3; }
+.sign small { font: inherit; font-weight: 400; }
+.sign:hover span b { text-decoration: underline; text-underline-offset: .2em; }
+.sign b { font-weight: 600; }
+
+/* Games */
+.games { background: var(--black); color: var(--white); padding: clamp(72px, 9vw, 136px) 0 clamp(64px, 8vw, 120px); }
+.games > h2, .sites > h2 { padding: 0 var(--gutter); }
+.game { margin-top: clamp(40px, 5vw, 72px); }
+.game + .game { margin-top: clamp(80px, 9vw, 136px); }
+.game > img { height: min(74vh, 760px); object-fit: cover; }
+.game .info { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px clamp(32px, 7vw, 120px); padding: 36px var(--gutter) 0; }
+.game p { margin-top: 18px; max-width: 54ch; font-size: 19px; }
+.play { display: inline-block; margin-top: 28px; padding: 16px 26px; background: var(--red); color: var(--white); font-weight: 700; font-size: 18px; line-height: 1.2; text-decoration: none; }
+.play:hover { background: var(--white); color: var(--black); }
+dl { align-self: start; }
+dl div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #ffffff3d; }
+dl div:first-child { padding-top: 6px; }
+dt { font-weight: 700; }
+.note { padding: 56px var(--gutter) 0; max-width: calc(62ch + 2 * var(--gutter)); color: #ffffffc7; }
+
+/* Websites */
+.sites { padding: clamp(72px, 9vw, 136px) 0; }
+.sites ul { list-style: none; margin: clamp(36px, 5vw, 72px) 0 0; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(48px, 6vw, 96px) clamp(24px, 3vw, 48px); }
+.sites li { grid-column: span 7; }
+.sites li:nth-child(4n + 2), .sites li:nth-child(4n + 3) { grid-column: span 5; align-self: end; }
+.sites a { text-decoration: none; display: block; }
+.sites img { aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 0; border: 1px solid #0000002e; }
+.sites h3 { margin-top: 20px; font-size: clamp(24px, 2.2vw, 32px); }
+.sites p { margin-top: 10px; max-width: 46ch; }
+.sites a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* Videos */
+.videos { position: relative; background: var(--red); color: var(--white); overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px; padding: clamp(72px, 8vw, 120px) var(--gutter) 0; }
+.videos div { padding-bottom: clamp(72px, 8vw, 120px); position: relative; }
+.videos p { margin-top: 24px; max-width: 34ch; font-size: 19px; }
+.videos figure { position: relative; margin: 0; align-self: end; }
+.videos .pyramid { position: relative; width: 100%; height: auto; }
+.videos .rays { position: absolute; width: 420%; left: 50%; top: 13%; transform: translate(-50%, -50%); opacity: .38; }
+
+footer { background: var(--blue); color: var(--white); padding: clamp(64px, 7vw, 104px) var(--gutter) 40px; }
+blockquote { margin: 0; max-width: 21ch; font: 500 clamp(36px, 5vw, 72px)/1 var(--display); text-wrap: balance; }
+footer cite { display: block; margin-top: 24px; font-style: normal; }
+.end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: clamp(56px, 7vw, 96px); }
+.end .logo svg { height: 60px; width: auto; }
+
+/* Waiting for a game to start */
+.wait { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 24px; padding: 48px var(--gutter); background: var(--black); color: var(--white); }
+.wait p { max-width: 46ch; font-size: 19px; }
+.wait .play { margin: 0; }
+.wait .play[hidden] { display: none; }
+
+@media (max-width: 1000px) {
+  .stage { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .say { grid-column: 1 / -1; order: 2; padding: 56px 0 0; }
+  .say p { max-width: 44ch; }
+}
+@media (max-width: 680px) {
+  .wall { min-height: 0; }
+  .top { padding-block: 16px; gap: 12px; }
+  .logo { font-size: 16px; gap: 9px; }
+  .top .logo svg { height: 38px; }
+  .top nav { gap: 14px; font-size: 15px; }
+  .stage { gap: 0 16px; }
+  .link .link { width: 92%; }
+  .sign span { font-size: 13px; padding-top: 6px; }
+  .sign small { display: none; }
+  .say { padding-top: 44px; }
+  .game > img { height: auto; aspect-ratio: 4 / 3; }
+  .game .info, .videos { grid-template-columns: minmax(0, 1fr); }
+  .sites li, .sites li:nth-child(n) { grid-column: 1 / -1; }
+  .videos div { padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

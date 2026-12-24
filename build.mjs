@@ -1,0 +1,118 @@
+// Turns site.config.mjs into plain files in dist/. No packages needed.
+//   npm run build              the real site
+//   npm run build -- preview   links straight to each game instead of through its waiting page
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { brand, games, site, websites } from "./site.config.mjs";
+import { pyramid, rays } from "./src/pyramid.mjs";
+
+const preview = process.argv.includes("preview");
+const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const vars = `:root{${Object.entries(brand.colors).map(([k, v]) => `--${k}:${v}`).join(";")}}`;
+const css = vars + "\n" + read("src/style.css");
+const mark = read(brand.mark).trim();
+const logo = brand.logo ? read(brand.logo).trim() : `${mark}<span>${esc(brand.name).replace(" ", "<br>")}</span>`;
+const playLink = (g) => (preview ? g.url : `play/${g.slug}/`);
+const pic = (name, alt, sizes, eager) =>
+  `<img src="img/${name}.webp" srcset="img/${name}-800.webp 800w, img/${name}.webp 1440w" sizes="${sizes}" alt="${esc(alt)}"${eager ? "" : ' loading="lazy"'}>`;
+
+const page = ({ title, body, base = "", head = "" }) => `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(site.description)}">
+<meta name="theme-color" content="${brand.colors.blue}">
+<link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${base}style.css">
+${head}</head>
+<body>
+${body}
+</body>
+</html>
+`;
+
+const cord = (drop) =>
+  `<svg class="cord" style="--drop:${drop}" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="#fff" aria-hidden="true"><path d="M8 100L50 0L92 100" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+const sign = (href, art, name, kind) =>
+  `<a class="sign" href="${href}">${art}<span><b>${esc(name)}</b><small>${kind}</small></span></a>`;
+const [g1, g2] = games, w1 = websites[0];
+const half = "(max-width: 1000px) 55vw, 40vw";
+
+const home = page({
+  title: brand.name,
+  head: `${preview ? `<meta name="claude:search" content="Studio portfolio and game hub for ${esc(brand.name)}. Browse two browser games and open them to play, look through website projects, and see where videos will go. Flat blue, black, white and red with framed pictures hanging from a beam.">\n` : ""}<meta property="og:title" content="${esc(brand.name)}">
+<meta property="og:description" content="${esc(site.description)}">
+<meta property="og:type" content="website">
+${site.url ? `<meta property="og:url" content="${site.url}/">\n<meta property="og:image" content="${site.url}/img/share.png">\n<meta name="twitter:card" content="summary_large_image">\n` : ""}`,
+  body: `<a class="skip" href="#games">Skip to the games</a>
+<header class="wall">
+  <div class="top">
+    <a class="logo" href="#top" id="top" aria-label="${esc(brand.name)}">${logo}</a>
+    <nav aria-label="Main"><a href="#games">Games</a><a href="#websites">Websites</a><a href="#videos">Videos</a></nav>
+  </div>
+  <div class="beam"></div>
+  <div class="stage">
+    <div class="say">
+      <h1>Games and websites. Videos soon.</h1>
+      <p>Play the games right in your browser. There is nothing to install and no account to make.</p>
+    </div>
+    <div class="link">${cord("clamp(44px, 6vw, 92px)")}${sign("#" + g1.slug, pic(g1.image, "", half, true), g1.title, "Game")}
+      <div class="link">${cord("clamp(34px, 4vw, 60px)")}${sign("#videos", `<div class="plate">${pyramid()}</div>`, "Videos", "Coming soon")}</div>
+    </div>
+    <div class="link">${cord("clamp(70px, 10vw, 158px)")}${sign("#" + g2.slug, pic(g2.image, "", half, true), g2.title, "Game")}
+      <div class="link">${cord("clamp(34px, 4vw, 60px)")}${sign("#websites", pic(w1.image, "", half, true), "Websites", "Web design")}</div>
+    </div>
+  </div>
+</header>
+<main>
+<section class="games" id="games">
+  <h2>Games</h2>
+${games.map((g) => `  <article class="game" id="${g.slug}">
+    ${pic(g.image, g.alt, "100vw")}
+    <div class="info">
+      <div><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p><a class="play" href="${playLink(g)}">Play ${esc(g.title)}</a></div>
+      <dl>${g.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+    </div>
+  </article>`).join("\n")}
+  <p class="note">A game that nobody has played for a while goes to sleep. The first person in may wait about a minute while it starts.</p>
+</section>
+<section class="sites" id="websites">
+  <h2>Websites</h2>
+  <ul>
+${websites.map((w) => `    <li><a href="${w.url}">${pic(w.image, `The ${w.title} home page`, "(max-width: 680px) 100vw, 58vw")}<h3>${esc(w.title)}</h3></a><p>${esc(w.text)}</p></li>`).join("\n")}
+  </ul>
+</section>
+<section class="videos" id="videos">
+  <div><h2>Videos are coming soon</h2><p>The last stone isn't in place yet. The first videos will go up here.</p></div>
+  <figure>${rays()}${pyramid()}</figure>
+</section>
+</main>
+<footer>
+  <blockquote>We must, indeed, all hang together, or most assuredly we shall all hang separately.</blockquote>
+  <cite>Attributed to Benjamin Franklin, at the signing of the Declaration of Independence</cite>
+  <div class="end"><a class="logo" href="#top" aria-label="${esc(brand.name)}, back to top">${logo}</a>${site.email ? `<a href="mailto:${site.email}">${esc(site.email)}</a>` : ""}</div>
+</footer>
+<script>
+${read("src/swing.js")}</script>`,
+});
+
+const out = new URL("dist/", import.meta.url);
+rmSync(out, { recursive: true, force: true });
+cpSync(new URL("public/", import.meta.url), out, { recursive: true });
+writeFileSync(new URL("style.css", out), css);
+writeFileSync(new URL("favicon.svg", out), mark.replace("currentColor", brand.colors.blue));
+writeFileSync(new URL("index.html", out), home);
+if (!preview)
+  for (const g of games) {
+    const dir = new URL(`play/${g.slug}/`, out);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(new URL("index.html", dir), page({
+      title: `${g.title}, starting`, base: "../../",
+      body: `<main class="wait"><h1>${esc(g.title)}</h1><p id="say" role="status">Opening the game.</p><a class="play" id="go" href="${g.url}" hidden>Open ${esc(g.title)}</a><noscript><a class="play" href="${g.url}">Open ${esc(g.title)}</a></noscript></main>
+<script>
+${read("src/wait.js")}</script>`,
+    }));
+  }
+console.log("Built dist/" + (preview ? " (preview)" : ""));

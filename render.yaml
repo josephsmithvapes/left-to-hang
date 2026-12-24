@@ -1,0 +1,8 @@
+# Render blueprint: a free static site. Every push to main republishes it.
+services:
+  - type: web
+    name: hang-together
+    runtime: static
+    branch: main
+    buildCommand: npm run build
+    staticPublishPath: dist
