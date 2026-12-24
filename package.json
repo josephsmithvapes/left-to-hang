@@ -1,5 +1,5 @@
 {
-  "name": "hang-together-site",
+  "name": "left-to-hang-site",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },

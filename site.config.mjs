@@ -1,7 +1,9 @@
 // Everything you are likely to change lives here. Run `npm run build` after editing.
 
 export const brand = {
-  name: "Hang Together",
+  name: "Left To Hang Studios",
+  // How the name breaks when it is set as text beside the mark.
+  lines: ["Left To Hang", "Studios"],
   // One-color SVGs that use currentColor. Replace the file to change the mark everywhere.
   mark: "brand/mark.svg",
   // A full logo with the name drawn in. While this is empty, the name is set as text beside the mark.

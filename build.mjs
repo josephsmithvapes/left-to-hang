@@ -11,7 +11,7 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">"
 const vars = `:root{${Object.entries(brand.colors).map(([k, v]) => `--${k}:${v}`).join(";")}}`;
 const css = vars + "\n" + read("src/style.css");
 const mark = read(brand.mark).trim();
-const logo = brand.logo ? read(brand.logo).trim() : `${mark}<span>${esc(brand.name).replace(" ", "<br>")}</span>`;
+const logo = brand.logo ? read(brand.logo).trim() : `${mark}<span>${brand.lines.map(esc).join("<br>")}</span>`;
 const playLink = (g) => (preview ? g.url : `play/${g.slug}/`);
 const pic = (name, alt, sizes, eager) =>
   `<img src="img/${name}.webp" srcset="img/${name}-800.webp 800w, img/${name}.webp 1440w" sizes="${sizes}" alt="${esc(alt)}"${eager ? "" : ' loading="lazy"'}>`;

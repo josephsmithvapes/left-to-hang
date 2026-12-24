@@ -1,4 +1,4 @@
-# Hang Together
+# Left To Hang Studios
 
 The studio site: games, websites and (soon) videos.
 
