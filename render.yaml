@@ -6,3 +6,5 @@ services:
     branch: main
     buildCommand: npm run build
     staticPublishPath: dist
+    domains:
+      - lefttohang.com

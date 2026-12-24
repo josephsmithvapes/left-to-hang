@@ -11,7 +11,9 @@ export const brand = {
 
 export const site = {
   // The site's own address, with no slash at the end. Used for link previews.
-  url: "",
+  url: "https://lefttohang.com",
+  // Which design is live: "screen", "flyer", "note", or "signs".
+  design: "screen",
   description:
     "Games you can play in the browser, websites, and videos on the way.",
   // Shown in the footer once filled in.

@@ -15,14 +15,14 @@ const playLink = (g) => (preview ? g.url : `play/${g.slug}/`);
 const pic = (name, alt, sizes, eager) =>
   `<img src="img/${name}.webp" srcset="img/${name}-800.webp 800w, img/${name}.webp 1440w" sizes="${sizes}" alt="${esc(alt)}"${eager ? "" : ' loading="lazy"'}>`;
 
-const page = ({ title, body, base = "", head = "" }) => `<!DOCTYPE html>
+const page = ({ title, body, base = "", head = "", ground = brand.colors.black }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(site.description)}">
-<meta name="theme-color" content="${brand.colors.blue}">
+<meta name="theme-color" content="${ground}">
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${base}favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
@@ -34,6 +34,11 @@ ${body}
 </html>
 `;
 
+const og = `<meta property="og:title" content="${esc(brand.name)}">
+<meta property="og:description" content="${esc(site.description)}">
+<meta property="og:type" content="website">
+${site.url ? `<meta property="og:url" content="${site.url}/">\n<meta property="og:image" content="${site.url}/img/share.jpg">\n<meta name="twitter:card" content="summary_large_image">\n` : ""}`;
+
 const cord = (drop) =>
   `<svg class="cord" style="--drop:${drop}" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="#fff" aria-hidden="true"><path d="M8 100L50 0L92 100" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
 const sign = (href, art, name, kind) =>
@@ -43,10 +48,8 @@ const half = "(max-width: 1000px) 55vw, 40vw";
 
 const home = page({
   title: brand.name,
-  head: `${preview ? `<meta name="claude:search" content="Studio portfolio and game hub for ${esc(brand.name)}. Browse two browser games and open them to play, look through website projects, and see where videos will go. Flat blue, black, white and red with framed pictures hanging from a beam.">\n` : ""}<meta property="og:title" content="${esc(brand.name)}">
-<meta property="og:description" content="${esc(site.description)}">
-<meta property="og:type" content="website">
-${site.url ? `<meta property="og:url" content="${site.url}/">\n<meta property="og:image" content="${site.url}/img/share.png">\n<meta name="twitter:card" content="summary_large_image">\n` : ""}`,
+  ground: brand.colors.blue,
+  head: og,
   body: `<a class="skip" href="#games">Skip to the games</a>
 <header class="wall">
   <div class="top">
@@ -99,14 +102,15 @@ ${websites.map((w) => `    <li><a href="${w.url}">${pic(w.image, `The ${w.title}
 ${read("src/swing.js")}</script>`,
 });
 
-// Other designs being tried out: npm run build -- preview flyer (or note, screen)
-const trial = ["flyer", "note", "screen"].find((d) => process.argv.includes(d));
+// The live design is set in site.config.mjs. See another with: npm run build -- preview flyer (or note, screen)
+const trial = ["flyer", "note", "screen"].find((d) => process.argv.includes(d)) || (site.design !== "signs" && site.design);
 let index = home;
 if (trial) {
   const d = (await import(`./src/designs/${trial}.mjs`)).default({ esc, brand, games, websites, playLink, logo, logoOneLine, pyramid, pic });
   index = page({
     title: brand.name,
-    head: `<meta name="claude:search" content="A trial design for the ${esc(brand.name)} site, a portfolio and game hub. Open two browser games to play, look through website projects, and see where videos will go.">\n<style>${d.css}</style>\n`,
+    ground: d.ground,
+    head: `${preview ? `<meta name="claude:search" content="The ${esc(brand.name)} site, a portfolio and game hub. Open two browser games to play, look through website projects, and see where videos will go.">\n` : ""}${og}<style>${d.css}</style>\n`,
     body: d.body + (d.script ? `\n<script>\n${d.script}\n</script>` : ""),
   });
 }
