@@ -1,4 +1,5 @@
-// Turns site.config.mjs into plain files in dist/. No packages needed.
+// Turns site.config.mjs into plain HTML in docs/, which GitHub Pages serves. No packages needed.
+// Previews go to dist/ instead.
 //   npm run build              the real site
 //   npm run build -- preview   links straight to each game instead of through its waiting page
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -115,7 +116,8 @@ if (trial) {
   });
 }
 
-const out = new URL("dist/", import.meta.url);
+const folder = preview ? "dist" : "docs";
+const out = new URL(folder + "/", import.meta.url);
 rmSync(out, { recursive: true, force: true });
 cpSync(new URL("public/", import.meta.url), out, { recursive: true });
 writeFileSync(new URL("style.css", out), css);
@@ -131,4 +133,8 @@ if (!preview)
 ${read("src/wait.js")}</script>`,
     }));
   }
-console.log("Built dist/" + (preview ? " (preview)" : ""));
+if (!preview) {
+  writeFileSync(new URL(".nojekyll", out), "");
+  if (site.url) writeFileSync(new URL("CNAME", out), new URL(site.url).hostname + "\n");
+}
+console.log(`Built ${folder}/` + (preview ? " (preview)" : ""));

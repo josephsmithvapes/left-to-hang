@@ -3,7 +3,7 @@
 The studio site: games, websites and (soon) videos.
 
 - `site.config.mjs` holds the name, logo, colors, design, games, websites and contact email. Edit it, then run `npm run build`.
-- `npm run build` writes the site to `dist/`. Node 22 or later, no packages.
+- `npm run build` writes the site as plain HTML to `docs/`. Commit that folder with your change: GitHub Pages serves it from `main`. Node 22 or later, no packages.
 - Pictures go in `public/img` as `name.webp` and an 800px wide `name-800.webp`.
 
 ## How games are hosted
