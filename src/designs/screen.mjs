@@ -1,10 +1,15 @@
 // Full screen: one piece of work at a time, with a rail underneath to move between them.
 const grounds = { bccb: ["#e8e3d3", "#000"], somebodystolethat: ["#a81616", "#fff"], "aii-coach": ["#e2e1dc", "#000"], "emmyq-fm": ["#2b2230", "#fff"] };
 export default ({ esc, brand, games, websites, playLink, logoOneLine, pyramid }) => {
+  const trailers = games.filter((g) => g.trailer);
+  const watch = (g, label) => `<button class="btn alt" type="button" data-trailer="${g.trailer.src}" data-poster="${g.trailer.poster}" data-title="${esc(g.title)} trailer">${label}</button>`;
+  const videos = trailers.length
+    ? trailers.map((g) => ({ id: "video-" + g.slug, group: "Videos", thumb: `<img src="${g.trailer.poster}" alt="">`, name: g.title + " trailer", html: `<section class="slide full" id="video-${g.slug}" aria-label="${esc(g.title)} trailer"><img class="bg" src="${g.trailer.poster}" alt=""><div class="cap"><h2>${esc(g.title)} trailer</h2><p>More videos are on the way.</p><div class="act">${watch(g, "Watch")}</div></div></section>` }))
+    : [{ id: "videos", group: "Videos", thumb: `<span class="py">${pyramid()}</span>`, name: "Videos", html: `<section class="slide site vids" id="videos" aria-label="Videos"><div class="cap"><h2>Videos soon</h2><p>The first ones will go up here.</p></div>${pyramid()}</section>` }];
   const items = [
-    ...games.map((g) => ({ id: g.slug, group: "Games", thumb: `<img src="img/${g.image}-800.webp" alt="">`, name: g.title, html: `<section class="slide full" id="${g.slug}" aria-label="${esc(g.title)}"><img class="bg" src="img/${g.image}.webp" alt="${esc(g.alt)}"><div class="cap"><h2>${g.logo ? `<img src="${g.logo}" alt="${esc(g.title)}">` : esc(g.title)}</h2><p>${esc(g.text)}</p><div class="act"><a class="btn" href="${playLink(g)}">Play</a><span>${esc(g.facts[0][1])}.<br>${esc(g.facts[1][1])}, on a computer.</span></div></div></section>` })),
+    ...games.map((g) => ({ id: g.slug, group: "Games", thumb: `<img src="img/${g.image}-800.webp" alt="">`, name: g.title, html: `<section class="slide full" id="${g.slug}" aria-label="${esc(g.title)}"><img class="bg" src="img/${g.image}.webp" alt="${esc(g.alt)}"><div class="cap"><h2>${g.logo ? `<img src="${g.logo}" alt="${esc(g.title)}">` : esc(g.title)}</h2><p>${esc(g.text)}</p><div class="act"><a class="btn" href="${playLink(g)}">Play</a>${g.trailer ? watch(g, "Watch trailer") : ""}<span>${esc(g.facts[0][1])}.<br>${esc(g.facts[1][1])}, on a computer.</span></div></div></section>` })),
     ...websites.map((w) => ({ id: "site-" + w.image, group: "Websites", thumb: `<img src="img/${w.image}-800.webp" alt="">`, name: w.title, html: `<section class="slide site" id="site-${w.image}" aria-label="${esc(w.title)}" style="background:${grounds[w.image][0]};color:${grounds[w.image][1]}"><div class="cap"><h2>${esc(w.title)}</h2><p>${esc(w.text)}</p><div class="act"><a class="btn" href="${w.url}">Visit</a></div></div><img class="shot" src="img/${w.image}.webp" alt="The ${esc(w.title)} home page"></section>` })),
-    { id: "videos", group: "Videos", thumb: `<span class="py">${pyramid()}</span>`, name: "Videos", html: `<section class="slide site vids" id="videos" aria-label="Videos"><div class="cap"><h2>Videos soon</h2><p>The first ones will go up here.</p></div>${pyramid()}</section>` },
+    ...videos,
   ];
   const groups = [...new Set(items.map((i) => i.group))];
   return {
@@ -27,6 +32,12 @@ body{background:#000;color:#fff;display:grid;grid-template-rows:minmax(0,1fr) au
 .act{display:flex;align-items:center;gap:22px;margin-top:20px;font-size:15px;line-height:1.4}
 .btn{background:#fff;color:#000;font-weight:800;font-size:20px;line-height:1;padding:18px 38px;text-decoration:none;flex:none}
 .btn:hover{background:${brand.colors.red};color:#fff}
+button.btn{border:0;cursor:pointer;font-family:inherit}
+.full .btn.alt{background:#000;color:#fff}.full .btn.alt:hover{background:${brand.colors.red}}
+.player{border:0;padding:0;margin:auto;background:#000;width:min(100vw,177.78svh);max-width:none;max-height:none}
+.player::backdrop{background:#000}
+.player video{display:block;width:100%;max-height:100svh;background:#000}
+.player button{position:fixed;z-index:1;top:14px;right:14px;padding:14px 22px;font-size:16px}
 .site{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,64px);align-items:center;padding:clamp(80px,8vw,120px) 0 clamp(20px,3vw,40px) var(--gutter)}
 .site .cap h2{font-size:clamp(40px,4.300vw,72px)}
 .site .shot{height:auto;aspect-ratio:16/10;object-fit:cover;object-position:0 0;width:100%}
@@ -51,12 +62,14 @@ body{background:#000;color:#fff;display:grid;grid-template-rows:minmax(0,1fr) au
  .site .shot,.vids .pyramid{order:-1}
  .vids .pyramid{height:auto;max-height:42vh;width:100%}
 }
+@media(max-width:560px){.act{flex-wrap:wrap;gap:14px}.act .btn{padding:16px 24px;font-size:18px}.act span{flex-basis:100%}}
 @media(max-height:480px){.rail h3{display:none}.rail button{width:72px}.full .cap p{display:none}}`,
     body: `<main class="deck" id="deck" tabindex="0" aria-label="Work">
 <a class="brandbar logo" href="#${items[0].id}" aria-label="${esc(brand.name)}">${logoOneLine}</a>
 ${items.map((i) => i.html).join("\n")}
 </main>
-<nav class="rail" aria-label="Main">${groups.map((g) => `<div><h3>${g}${g === "Videos" ? " soon" : ""}</h3><div class="set">${items.filter((i) => i.group === g).map((i) => `<button data-to="${i.id}" aria-label="${esc(i.name)}">${i.thumb}</button>`).join("")}</div></div>`).join("")}</nav>`,
+<nav class="rail" aria-label="Main">${groups.map((g) => `<div><h3>${g}${g === "Videos" && !trailers.length ? " soon" : ""}</h3><div class="set">${items.filter((i) => i.group === g).map((i) => `<button data-to="${i.id}" aria-label="${esc(i.name)}">${i.thumb}</button>`).join("")}</div></div>`).join("")}</nav>${trailers.length ? `
+<dialog class="player" id="player"><button class="btn" type="button">Close</button><video controls playsinline preload="none"></video></dialog>` : ""}`,
     script: `{
   const deck = document.getElementById("deck"), slides = [...deck.querySelectorAll(".slide")], bar = document.querySelector(".brandbar");
   const buttons = [...document.querySelectorAll(".rail button")];
@@ -75,7 +88,17 @@ ${items.map((i) => i.html).join("\n")}
   bar.addEventListener("click", (e) => { e.preventDefault(); go(0); });
   deck.addEventListener("scroll", mark, { passive: true });
   addEventListener("resize", () => deck.scrollTo({ left: slides[now].offsetLeft }));
-  addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); go(now + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(now - 1); } });
+  const player = document.getElementById("player");
+  if (player) {
+    const film = player.querySelector("video");
+    document.querySelectorAll("[data-trailer]").forEach((b) => b.addEventListener("click", () => {
+      film.poster = b.dataset.poster; film.src = b.dataset.trailer; film.setAttribute("aria-label", b.dataset.title);
+      player.showModal(); film.play().catch(() => {});
+    }));
+    player.querySelector("button").addEventListener("click", () => player.close());
+    player.addEventListener("close", () => { film.pause(); film.removeAttribute("src"); film.load(); });
+  }
+  addEventListener("keydown", (e) => { if (player?.open) return; if (e.key === "ArrowRight") { e.preventDefault(); go(now + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(now - 1); } });
   mark();
 }`,
   };
