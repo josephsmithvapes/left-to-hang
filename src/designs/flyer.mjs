@@ -42,7 +42,7 @@ body{background:#fff;color:#000}
 @media(prefers-reduced-motion:reduce){.act .pic img+img{transition:none}}`,
     body: `<header class="sheet" id="top">
   <div class="mast"><a class="logo" href="#top" aria-label="${esc(brand.name)}">${logo}</a><p>Free to play in your browser. Nothing to install.</p></div>
-  <nav class="bill" aria-label="Main">${games.map((g) => `<a href="#${g.slug}">${line(g.title)}</a>`).join("")}<a href="#websites">${line("4 websites")}</a><a href="#videos">${line("Videos soon")}</a></nav>
+  <nav class="bill" aria-label="Main">${games.map((g) => `<a href="#${g.slug}">${line(g.title)}</a>`).join("")}<a href="#websites">${line(`${websites.length} websites`)}</a><a href="#videos">${line("Videos soon")}</a></nav>
 </header>
 <main>
 ${games.map((g, i) => `<section class="act sheet${i % 2 ? "" : " dark"}" id="${g.slug}">

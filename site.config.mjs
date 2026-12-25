@@ -65,12 +65,6 @@ export const games = [
 
 export const websites = [
   {
-    title: "Bold Crew Cold Brew",
-    url: "https://boldcrewcoldbrew.com",
-    image: "bccb",
-    text: "A Los Angeles cold brew label that shows its work, with live sensor readings from every batch.",
-  },
-  {
     title: "SomebodyStoleThat",
     url: "https://somebodystolethat.com",
     image: "somebodystolethat",
@@ -81,11 +75,5 @@ export const websites = [
     url: "https://aii.coach",
     image: "aii-coach",
     text: "Hands-on tech help for small teams that don't have an IT department.",
-  },
-  {
-    title: "emmyQ.fm",
-    url: "https://emmyq.fm",
-    image: "emmyq-fm",
-    text: "A one-screen home for a radio stream, with the music a tap away.",
   },
 ];

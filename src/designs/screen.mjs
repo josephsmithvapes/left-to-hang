@@ -1,5 +1,5 @@
 // Full screen: one piece of work at a time, with a rail underneath to move between them.
-const grounds = { bccb: ["#e8e3d3", "#000"], somebodystolethat: ["#a81616", "#fff"], "aii-coach": ["#e2e1dc", "#000"], "emmyq-fm": ["#2b2230", "#fff"] };
+const grounds = { somebodystolethat: ["#a81616", "#fff"], "aii-coach": ["#e2e1dc", "#000"] };
 export default ({ esc, about, brand, games, websites, playLink, logoOneLine, pyramid }) => {
   const trailers = games.filter((g) => g.trailer);
   const watch = (g, label, look = "btn") => `<button class="${look}" type="button" data-trailer="${g.trailer.src}" data-poster="${g.trailer.poster}" data-title="${esc(g.title)} trailer">${label}</button>`;
