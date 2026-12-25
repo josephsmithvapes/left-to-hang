@@ -20,13 +20,13 @@ export const site = {
   email: "",
 };
 
-// The section between the work and the quote. Stand-in text until Sky's own is ready.
+// The section between the work and the quote. Sky's own words.
 export const about = {
-  title: "About Left To Hang Studios",
+  title: "Left To Hang Studios",
   text: [
-    "Left To Hang Studios makes browser games, websites and videos. The name plays on the old line at the bottom of this page.",
+    "Left To Hang Studios. Solo builder turning memories of forgotten times into oddly enjoyable games, videos, and media.",
     "Right now you can race RC buggies on clay in RPM RC, or fight for the 50 on a speedball field in PXB Duel. Both run in your browser, and you can bring friends to either one.",
-    "The work is fed by American history, much older history, secret societies, mysteries nobody has solved, and a lot of metal and hardcore. The design stays clean so all of that has room to be loud.",
+    "The work is fed by a desire for authentic experiences across various mediums. Share if you had fun.",
   ],
 };
 
