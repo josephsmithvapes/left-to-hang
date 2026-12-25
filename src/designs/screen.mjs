@@ -1,6 +1,6 @@
 // Full screen: one piece of work at a time, with a rail underneath to move between them.
 const grounds = { bccb: ["#e8e3d3", "#000"], somebodystolethat: ["#a81616", "#fff"], "aii-coach": ["#e2e1dc", "#000"], "emmyq-fm": ["#2b2230", "#fff"] };
-export default ({ esc, brand, games, websites, playLink, logoOneLine, pyramid }) => {
+export default ({ esc, about, brand, games, websites, playLink, logoOneLine, pyramid }) => {
   const trailers = games.filter((g) => g.trailer);
   const watch = (g, label, look = "btn") => `<button class="${look}" type="button" data-trailer="${g.trailer.src}" data-poster="${g.trailer.poster}" data-title="${esc(g.title)} trailer">${label}</button>`;
   const videos = trailers.length
@@ -15,8 +15,8 @@ export default ({ esc, brand, games, websites, playLink, logoOneLine, pyramid })
   return {
     ground: "#000000",
     css: `
-html,body{height:100%}
-body{background:#000;color:#fff;display:grid;grid-template-rows:minmax(0,1fr) auto;height:100svh;overflow:hidden}
+body{background:#000;color:#fff}
+.screen{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;height:100svh;overflow:hidden}
 .brandbar{position:absolute;z-index:3;top:clamp(14px,2vw,28px);left:var(--gutter);filter:none}
 .brandbar svg{height:clamp(46px,4.600vw,72px);width:auto}
 .brandbar{transition:color .25s}
@@ -47,9 +47,15 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 .rail{display:flex;gap:clamp(18px,2.400vw,36px);overflow-x:auto;scrollbar-width:none;padding:12px var(--gutter) calc(14px + env(safe-area-inset-bottom));background:#000}
 .base{display:flex;align-items:center;min-width:0;background:#000}
 .base .rail{flex:0 1 auto;min-width:0}
-.saying{background:#000;color:#fff;flex:1 0 300px;padding:12px var(--gutter) 14px 0;text-align:right}
-.saying blockquote{margin:0 0 0 auto;max-width:26em;font:500 21px/1.15 "Grenze Gotisch",serif;text-wrap:balance}
-.saying cite{display:block;margin-top:5px;font-style:normal;font-size:14px;color:#b8b8b8}
+.more{flex:none;margin-left:auto;padding:16px var(--gutter) 16px 24px;font-weight:600;font-size:17px;text-decoration:none}
+.more:hover{text-decoration:underline}
+.about{background:${brand.colors.blue};color:#fff;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,6vw,104px);align-items:center;padding:clamp(72px,9vw,136px) var(--gutter)}
+.about h2{font:400 clamp(44px,5.600vw,88px)/1.05 Anton,Impact,sans-serif}
+.about p{margin-top:22px;max-width:58ch;font-size:clamp(17px,1.400vw,20px);line-height:1.6}
+.about h2+p{margin-top:32px}
+.about .pyramid{width:100%;height:auto;max-height:62vh}
+.saying{background:#000;padding:clamp(72px,9vw,128px) var(--gutter) clamp(56px,6vw,88px)}
+.saying cite{margin-top:20px;font-size:17px}
 .rail::-webkit-scrollbar{display:none}
 .rail h3{font:600 14px/1 var(--text);margin-bottom:9px}
 .rail>div{flex:none}.rail h3{white-space:nowrap}
@@ -67,15 +73,19 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
  .site .shot,.vids .pyramid{order:-1}
  .vids .pyramid{height:auto;max-height:42vh;width:100%}
 }
-@media(max-width:1180px){.base{display:block}.rail{padding-bottom:8px}.saying{text-align:left;padding:2px var(--gutter) calc(12px + env(safe-area-inset-bottom))}.saying blockquote{margin:0;max-width:none;font-size:18px}.saying cite{margin-top:2px;font-size:13px}}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.about .pyramid{max-height:44vh}.base{display:block}.rail{padding-bottom:4px}.more{display:inline-block;padding:10px var(--gutter) calc(12px + env(safe-area-inset-bottom))}}
 @media(max-width:560px){.act{flex-wrap:wrap;gap:14px}.act .btn{padding:16px 24px;font-size:18px}.act span{flex-basis:100%}}
-@media(max-height:480px){.saying{display:none}.rail h3{display:none}.rail button{width:72px}.full .cap p{display:none}}`,
-    body: `<main class="deck" id="deck" tabindex="0" aria-label="Work">
+@media(max-height:480px){.more{display:none}.rail h3{display:none}.rail button{width:72px}.full .cap p{display:none}}`,
+    body: `<main><div class="screen">
+<div class="deck" id="deck" tabindex="0" role="region" aria-label="Work">
 <a class="brandbar logo" href="#${items[0].id}" aria-label="${esc(brand.name)}">${logoOneLine}</a>
 ${items.map((i) => i.html).join("\n")}
-</main>
+</div>
 <div class="base"><nav class="rail" aria-label="Main">${groups.map((g) => `<div><h3>${g}${g === "Videos" && !trailers.length ? " soon" : ""}</h3><div class="set">${items.filter((i) => i.group === g).map((i) => `<button data-to="${i.id}" aria-label="${esc(i.name)}">${i.thumb}</button>`).join("")}</div></div>`).join("")}</nav>
-<footer class="saying"><blockquote>We must, indeed, all hang together, or most assuredly we shall all hang separately.</blockquote><cite>~B.Franklin</cite></footer></div>${trailers.length ? `
+<a class="more" href="#about">About the studio</a></div></div>
+<section class="about" id="about"><div><h2>${esc(about.title)}</h2>${about.text.map((t) => `<p>${esc(t)}</p>`).join("")}</div>${pyramid()}</section>
+</main>
+<footer class="saying"><blockquote>We must, indeed, all hang together, or most assuredly we shall all hang separately.</blockquote><cite>~B.Franklin</cite></footer>${trailers.length ? `
 <dialog class="player" id="player"><button class="btn" type="button">Close</button><video controls playsinline preload="none"></video></dialog>` : ""}`,
     script: `{
   const deck = document.getElementById("deck"), slides = [...deck.querySelectorAll(".slide")], bar = document.querySelector(".brandbar");

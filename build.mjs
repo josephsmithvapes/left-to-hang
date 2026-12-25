@@ -3,7 +3,7 @@
 //   npm run build              the real site
 //   npm run build -- preview   links straight to each game instead of through its waiting page
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { brand, games, site, websites } from "./site.config.mjs";
+import { brand, games, site, websites, about } from "./site.config.mjs";
 import { pyramid, rays } from "./src/pyramid.mjs";
 
 const preview = process.argv.includes("preview");
@@ -107,7 +107,7 @@ ${read("src/swing.js")}</script>`,
 const trial = ["flyer", "note", "screen"].find((d) => process.argv.includes(d)) || (site.design !== "signs" && site.design);
 let index = home;
 if (trial) {
-  const d = (await import(`./src/designs/${trial}.mjs`)).default({ esc, brand, games, websites, playLink, logo, logoOneLine, pyramid, pic });
+  const d = (await import(`./src/designs/${trial}.mjs`)).default({ esc, about, brand, games, websites, playLink, logo, logoOneLine, pyramid, pic });
   index = page({
     title: brand.name,
     ground: d.ground,
