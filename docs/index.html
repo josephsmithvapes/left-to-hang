@@ -47,6 +47,11 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 .vids{background:#b3122a}
 .vids .pyramid{height:min(100%,62vh);width:auto;max-width:100%;justify-self:center}
 .rail{display:flex;gap:clamp(18px,2.400vw,36px);overflow-x:auto;scrollbar-width:none;padding:12px var(--gutter) calc(14px + env(safe-area-inset-bottom));background:#000}
+.base{display:flex;align-items:center;min-width:0;background:#000}
+.base .rail{flex:0 1 auto;min-width:0}
+.saying{background:#000;color:#fff;flex:1 0 300px;padding:12px var(--gutter) 14px 0;text-align:right}
+.saying blockquote{margin:0 0 0 auto;max-width:26em;font:500 21px/1.15 "Grenze Gotisch",serif;text-wrap:balance}
+.saying cite{display:block;margin-top:5px;font-style:normal;font-size:14px;color:#b8b8b8}
 .rail::-webkit-scrollbar{display:none}
 .rail h3{font:600 14px/1 var(--text);margin-bottom:9px}
 .rail>div{flex:none}.rail h3{white-space:nowrap}
@@ -64,8 +69,9 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
  .site .shot,.vids .pyramid{order:-1}
  .vids .pyramid{height:auto;max-height:42vh;width:100%}
 }
+@media(max-width:1180px){.base{display:block}.rail{padding-bottom:8px}.saying{text-align:left;padding:2px var(--gutter) calc(12px + env(safe-area-inset-bottom))}.saying blockquote{margin:0;max-width:none;font-size:18px}.saying cite{margin-top:2px;font-size:13px}}
 @media(max-width:560px){.act{flex-wrap:wrap;gap:14px}.act .btn{padding:16px 24px;font-size:18px}.act span{flex-basis:100%}}
-@media(max-height:480px){.rail h3{display:none}.rail button{width:72px}.full .cap p{display:none}}</style>
+@media(max-height:480px){.saying{display:none}.rail h3{display:none}.rail button{width:72px}.full .cap p{display:none}}</style>
 </head>
 <body>
 <main class="deck" id="deck" tabindex="0" aria-label="Work">
@@ -78,7 +84,8 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 <section class="slide site" id="site-emmyq-fm" aria-label="emmyQ.fm" style="background:#2b2230;color:#fff"><div class="cap"><h2>emmyQ.fm</h2><p>A one-screen home for a radio stream, with the music a tap away.</p><div class="act"><a class="btn" href="https://emmyq.fm">Visit</a></div></div><img class="shot" src="img/emmyq-fm.webp" alt="The emmyQ.fm home page"></section>
 <section class="slide full" id="video-rpm-rc" aria-label="RPM RC trailer"><img class="bg" src="video/rpm-rc-trailer.webp" alt=""><div class="cap"><h2>RPM RC trailer</h2><p>More videos are on the way.</p><div class="act"><button class="btn" type="button" data-trailer="video/rpm-rc-trailer.mp4" data-poster="video/rpm-rc-trailer.webp" data-title="RPM RC trailer">Watch</button></div></div></section>
 </main>
-<nav class="rail" aria-label="Main"><div><h3>Games</h3><div class="set"><button data-to="rpm-rc" aria-label="RPM RC"><img src="img/rpm-rc-800.webp" alt=""></button><button data-to="pxb-duel" aria-label="PXB Duel"><img src="img/pxb-duel-800.webp" alt=""></button></div></div><div><h3>Websites</h3><div class="set"><button data-to="site-bccb" aria-label="Bold Crew Cold Brew"><img src="img/bccb-800.webp" alt=""></button><button data-to="site-somebodystolethat" aria-label="SomebodyStoleThat"><img src="img/somebodystolethat-800.webp" alt=""></button><button data-to="site-aii-coach" aria-label="aii.coach"><img src="img/aii-coach-800.webp" alt=""></button><button data-to="site-emmyq-fm" aria-label="emmyQ.fm"><img src="img/emmyq-fm-800.webp" alt=""></button></div></div><div><h3>Videos</h3><div class="set"><button data-to="video-rpm-rc" aria-label="RPM RC trailer"><img src="video/rpm-rc-trailer.webp" alt=""></button></div></div></nav>
+<div class="base"><nav class="rail" aria-label="Main"><div><h3>Games</h3><div class="set"><button data-to="rpm-rc" aria-label="RPM RC"><img src="img/rpm-rc-800.webp" alt=""></button><button data-to="pxb-duel" aria-label="PXB Duel"><img src="img/pxb-duel-800.webp" alt=""></button></div></div><div><h3>Websites</h3><div class="set"><button data-to="site-bccb" aria-label="Bold Crew Cold Brew"><img src="img/bccb-800.webp" alt=""></button><button data-to="site-somebodystolethat" aria-label="SomebodyStoleThat"><img src="img/somebodystolethat-800.webp" alt=""></button><button data-to="site-aii-coach" aria-label="aii.coach"><img src="img/aii-coach-800.webp" alt=""></button><button data-to="site-emmyq-fm" aria-label="emmyQ.fm"><img src="img/emmyq-fm-800.webp" alt=""></button></div></div><div><h3>Videos</h3><div class="set"><button data-to="video-rpm-rc" aria-label="RPM RC trailer"><img src="video/rpm-rc-trailer.webp" alt=""></button></div></div></nav>
+<footer class="saying"><blockquote>We must, indeed, all hang together, or most assuredly we shall all hang separately.</blockquote><cite>Attributed to Benjamin Franklin</cite></footer></div>
 <dialog class="player" id="player"><button class="btn" type="button">Close</button><video controls playsinline preload="none"></video></dialog>
 <script>
 {
