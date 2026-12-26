@@ -52,12 +52,30 @@
       return [count(sum(by, (e) => e.matches), "match", "matches"), count(sum(by, (e) => e.wins), "win"), count(sum(by, (e) => e.elims), "elimination")].join(", ");
     },
   };
+  // The address for game news. It is only shown to its owner, who can change it or empty the box.
+  let news = null;
+  function newsForm() {
+    if (news === null) return [];
+    const box = el("input", { type: "email", maxLength: 254, autocomplete: "email", value: typed.news ?? news, disabled: busy });
+    box.oninput = () => (typed.news = box.value);
+    const f = el("form", { className: "news" }, el("label", {}, "Email for game news, optional", box), el("div", { className: "row" }, el("button", { type: "submit", textContent: "Save email", disabled: busy })));
+    f.onsubmit = (e) => {
+      e.preventDefault();
+      work(async () => {
+        news = (await ask("/profile/email", { method: "POST", data: { email: box.value } })).email;
+        delete typed.news;
+        return news ? "Saved. We'll tell you what is new." : "Your email is removed. You won't get any news.";
+      });
+    };
+    return [f];
+  }
   async function look() {
     const mine = me, found = {};
+    ask("/profile/email").then((got) => { if (me === mine && !busy && typed.news === undefined) { news = got.email; draw(); } }).catch(() => {});
     await Promise.all(games.map(async (g) => { try { found[g.slug] = (await read[g.slug]?.()) || "Nothing played yet"; } catch { found[g.slug] = ""; } }));
     if (me === mine) { careers = found; draw(); }
   }
-  function enter(seat) { me = seat; careers = null; look(); }
+  function enter(seat) { me = seat; careers = news = null; delete typed.news; look(); }
 
   const show = (kind) => { form = kind; line.textContent = ""; draw(); body.querySelector("input")?.focus(); };
   function fields() {
@@ -70,9 +88,10 @@
     const login = field("Login name", "login", { maxLength: 20, autocomplete: "username" });
     const password = (label, fresh) => field(label, "password", { type: "password", maxLength: 200, autocomplete: fresh ? "new-password" : "current-password" });
     const kinds = {
-      make: ["Create account", [login, password("Password, 8 or more characters", true)], async () => {
+      make: ["Create account", [login, password("Password, 8 or more characters", true), field("Email for game news, optional", "email", { type: "email", maxLength: 254, autocomplete: "email" }),
+        el("p", { className: "small", textContent: "We only use it to tell you what is new. Change or remove it here any time." })], async () => {
         guest ||= { id: random(16), secret: random(24) };
-        const made = await ask("/profile/login", { method: "POST", data: { login: typed.login || "", password: typed.password || "" }, as: guest, name: typed.login });
+        const made = await ask("/profile/login", { method: "POST", data: { login: typed.login || "", password: typed.password || "", email: typed.email || "" }, as: guest, name: typed.login });
         code = made.recovery;
         enter({ ...guest, login: made.login });
         guest = null;
@@ -84,7 +103,7 @@
     const f = el("form", {}, ...of, el("div", { className: "row" }, el("button", { type: "submit", className: "main", textContent: verb, disabled: busy }),
       ...(form === "make" ? [button("I have an account", () => show("enter"))] : [button("Create account", () => show("make"))]),
       ...(form === "enter" ? [button("Use a recovery code", () => show("recover"))] : [])));
-    f.onsubmit = (e) => { e.preventDefault(); work(async () => { await job(); delete typed.password; delete typed.recovery; }); };
+    f.onsubmit = (e) => { e.preventDefault(); work(async () => { await job(); delete typed.password; delete typed.recovery; delete typed.email; }); };
     return f;
   }
   function draw() {
@@ -97,17 +116,17 @@
     if (me) {
       title.textContent = me.login;
       return body.replaceChildren(el("p", { textContent: "You are signed in to every game here. Your career follows you to any device." }),
-        el("dl", {}, ...games.map((g) => el("div", {}, el("dt", { textContent: g.title }), el("dd", {}, el("span", { textContent: careers ? careers[g.slug] : "Looking…" }))))),
+        el("dl", {}, ...games.map((g) => el("div", {}, el("dt", { textContent: g.title }), el("dd", {}, el("span", { textContent: careers ? careers[g.slug] : "Looking…" }))))), ...newsForm(),
         el("div", { className: "stack" }, el("div", { className: "row" }, ...games.map((g) => el("a", { href: "play/" + g.slug + "/", textContent: "Play " + g.title, className: "main" })),
-          button("Sign out", () => work(async () => { await ask("/profile/leave", { method: "POST" }); me = careers = null; form = "enter"; return "You are signed out of every game in this browser."; })))));
+          button("Sign out", () => work(async () => { await ask("/profile/leave", { method: "POST" }); me = careers = news = null; delete typed.news; form = "enter"; return "You are signed out of every game in this browser."; })))));
     }
     title.textContent = { make: "One account, every game", enter: "Sign in", recover: "New password" }[form];
-    body.replaceChildren(...(form === "make" ? [el("p", { textContent: "Your career in each game is saved and follows you to any device. It needs no email, and you can play without one." })] : []), fields());
+    body.replaceChildren(...(form === "make" ? [el("p", { textContent: "Your career in each game is saved and follows you to any device. You can also play without one." })] : []), fields());
   }
 
   const signedIn = () => /(?:^|;\s*)lth_in=1/.test(document.cookie);
   const meet = async () => {
-    if (!signedIn()) { if (me && !code) { me = careers = null; draw(); } return; }
+    if (!signedIn()) { if (me && !code) { me = careers = news = null; draw(); } return; }
     try { const seat = await ask("/profile/session", { as: null }); if (seat.id && seat.id !== me?.id) { enter(seat); draw(); } } catch {}
   };
   who.addEventListener("click", () => {

@@ -16,6 +16,7 @@ export default ({ esc, accounts, games }) => ({
 .acct form,.acct .stack{display:grid;gap:16px;margin-top:20px}
 .acct label{display:grid;gap:6px;font-weight:600;font-size:16px}
 .acct input{width:100%;min-height:48px;padding:10px 12px;border:1px solid #000;border-radius:0;font:400 18px/1.2 var(--text);background:#fff;color:#000}
+.acct .small{font-size:15px;margin-top:-8px}.acct .news{padding-bottom:4px}
 .acct .row{display:flex;flex-wrap:wrap;gap:12px}
 .acct .row button,.acct .row a{min-height:48px;padding:14px 22px;border:0;background:#e2e1dc;color:#000;font:700 17px/20px var(--text);cursor:pointer;text-decoration:none}
 .acct .row .main{background:#b3122a;color:#fff}.acct .row :is(button,a):hover{background:#000;color:#fff}
