@@ -11,3 +11,7 @@ The studio site: games, websites and (soon) videos.
 Each game keeps its own server, because both run their online rooms from the same address as the game itself. The site links to them through `/play/<game>/`, which waits for a sleeping server and then goes in.
 
 The site lives at `lefttohang.com`. Each game can get a subdomain, `rc.lefttohang.com` and `duel.lefttohang.com`. Add those as custom domains on the two Render services and change each game's `url` in `site.config.mjs`. No game code changes. Saved progress lives in the browser per address, so players start fresh at the new one.
+
+## Accounts
+
+One account signs a player in to every game and to this site. The accounts are kept by RPM RC's server (`accounts.js` in rc-sim-club), at the address in `accounts` in `site.config.mjs`. The button in the top right corner (`src/account.js`) creates an account, signs in and out, and shows what each game has counted. To try it on your own computer, run RPM RC there and build with `ACCOUNTS=http://localhost:8000 npm run build`.
