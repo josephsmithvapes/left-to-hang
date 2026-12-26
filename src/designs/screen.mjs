@@ -1,6 +1,8 @@
 // Full screen: one piece of work at a time, with a rail underneath to move between them.
 const grounds = { somebodystolethat: ["#a81616", "#fff"], "aii-coach": ["#e2e1dc", "#000"] };
-export default ({ esc, about, brand, games, websites, playLink, logoOneLine, pyramid }) => {
+import hangman from "../hangman.mjs";
+export default ({ esc, about, brand, games, websites, playLink, logo, logoOneLine, pyramid }) => {
+  const hang = hangman({ esc, brand, logo });
   const trailers = games.filter((g) => g.trailer);
   const watch = (g, label, look = "btn") => `<button class="${look}" type="button" data-trailer="${g.trailer.src}" data-poster="${g.trailer.poster}" data-title="${esc(g.title)} trailer">${label}</button>`;
   const videos = trailers.length
@@ -49,6 +51,7 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 .base .rail{flex:0 1 auto;min-width:0}
 .more{flex:none;margin-left:auto;padding:16px var(--gutter) 16px 24px;font-weight:600;font-size:17px;text-decoration:none}
 .more:hover{text-decoration:underline}
+.more+.more{margin-left:0;padding-left:0}
 .about{background:${brand.colors.blue};color:#fff;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,6vw,104px);align-items:center;padding:clamp(72px,9vw,136px) var(--gutter)}
 .about h2{font:400 clamp(44px,5.600vw,88px)/1.05 Anton,Impact,sans-serif}
 .about p{margin-top:22px;max-width:58ch;font-size:clamp(17px,1.400vw,20px);line-height:1.6}
@@ -75,14 +78,15 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 }
 @media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.about .pyramid{max-height:44vh}.base{display:block}.rail{padding-bottom:4px}.more{display:inline-block;padding:10px var(--gutter) calc(12px + env(safe-area-inset-bottom))}}
 @media(max-width:560px){.act{flex-wrap:wrap;gap:14px}.act .btn{padding:16px 24px;font-size:18px}.act span{flex-basis:100%}}
-@media(max-height:480px){.more{display:none}.rail h3{display:none}.rail button{width:72px}.full .cap p{display:none}}`,
+@media(max-height:480px){.more{display:none}.rail h3{display:none}.rail button{width:72px}.full .cap p{display:none}}${hang.css}`,
     body: `<main><div class="screen">
 <div class="deck" id="deck" tabindex="0" role="region" aria-label="Work">
 <a class="brandbar logo" href="#${items[0].id}" aria-label="${esc(brand.name)}">${logoOneLine}</a>
 ${items.map((i) => i.html).join("\n")}
 </div>
 <div class="base"><nav class="rail" aria-label="Main">${groups.map((g) => `<div><h3>${g}${g === "Videos" && !trailers.length ? " soon" : ""}</h3><div class="set">${items.filter((i) => i.group === g).map((i) => `<button data-to="${i.id}" aria-label="${esc(i.name)}">${i.thumb}</button>`).join("")}</div></div>`).join("")}</nav>
-<a class="more" href="#about">About the studio</a></div></div>
+<a class="more" href="#hangman">Play hangman</a><a class="more" href="#about">About the studio</a></div></div>
+${hang.html}
 <section class="about" id="about"><div><h2>${esc(about.title)}</h2>${about.text.map((t) => `<p>${esc(t)}</p>`).join("")}</div>${pyramid()}</section>
 </main>
 <footer class="saying"><blockquote>We must, indeed, all hang together, or most assuredly we shall all hang separately.</blockquote><cite>~B.Franklin</cite></footer>${trailers.length ? `
@@ -117,6 +121,7 @@ ${items.map((i) => i.html).join("\n")}
   }
   addEventListener("keydown", (e) => { if (player?.open) return; if (e.key === "ArrowRight") { e.preventDefault(); go(now + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(now - 1); } });
   mark();
-}`,
+}
+${hang.script}`,
   };
 };
