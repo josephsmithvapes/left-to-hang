@@ -40,7 +40,7 @@ export const games = [
     logo: "img/rpm-rc-logo.svg",
     url: "https://rpm.lefttohang.com",
     image: "rpm-rc",
-    trailer: { src: "video/rpm-rc-trailer-2.mp4", poster: "video/rpm-rc-trailer-2.webp" },
+    trailer: { src: "video/rpm-rc-trailer-3.mp4", poster: "video/rpm-rc-trailer-3.webp" },
     alt: "A driver's hands on a radio controller, looking over an indoor clay track with five buggies on the start line",
     text: "Race 1/10 scale RC cars on six tracks, from indoor clay to a mini golf course. The dirt ruts as you drive, the big jumps leave room for a flip, and you paint your own car in the pits. Run a tournament or chase the online record.",
     facts: [
