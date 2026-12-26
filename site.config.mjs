@@ -36,16 +36,15 @@ export const games = [
     title: "RPM RC",
     // Shown in place of the name when set. Use the version for dark backgrounds.
     logo: "img/rpm-rc-logo.svg",
-    // When the domain exists, change this to https://rc.yourdomain.com
     url: "https://rpm.lefttohang.com",
     image: "rpm-rc",
     trailer: { src: "video/rpm-rc-trailer-2.mp4", poster: "video/rpm-rc-trailer-2.webp" },
     alt: "A driver's hands on a radio controller, looking over an indoor clay track with five buggies on the start line",
-    text: "Race 1/10 scale electric buggies on indoor clay. The track cuts up as you drive it, and you can paint your own shell in the pits.",
+    text: "Race 1/10 scale RC cars on six tracks, from indoor clay to a mini golf course. The dirt ruts as you drive, the big jumps leave room for a flip, and you paint your own car in the pits. Run a tournament or chase the online record.",
     facts: [
       ["Players", "Solo against bots, or up to 8 online"],
-      ["Controls", "Keyboard or gamepad"],
-      ["Plays on", "Desktop browser"],
+      ["Controls", "Keyboard, gamepad or touch"],
+      ["Plays on", "Computer, phone or tablet"],
     ],
   },
   {
@@ -54,11 +53,11 @@ export const games = [
     url: "https://pxb.lefttohang.com",
     image: "pxb-duel",
     alt: "A paintball player sprinting up a green speedball field toward camouflage bunkers, with a crowd in the stands",
-    text: "Speedball paintball in 3D. Break from the start box, get to your bunker and snap shoot your way up the field. First to three rounds wins.",
+    text: "Speedball paintball in five arenas, from a pro field to an aircraft carrier. Slide into your bunker, snap shoot your way up, and play on after a hit if you think the refs missed it. First to three rounds wins.",
     facts: [
       ["Players", "1v1, 3v3 or 5v5, with bots or friends online"],
-      ["Controls", "Keyboard and mouse, or gamepad"],
-      ["Plays on", "Desktop browser"],
+      ["Controls", "Keyboard and mouse, gamepad or touch"],
+      ["Plays on", "Computer or phone"],
     ],
   },
 ];
