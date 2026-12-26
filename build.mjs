@@ -107,7 +107,7 @@ ${read("src/swing.js")}</script>`,
 const trial = ["flyer", "note", "screen"].find((d) => process.argv.includes(d)) || (site.design !== "signs" && site.design);
 let index = home;
 if (trial) {
-  const d = (await import(`./src/designs/${trial}.mjs`)).default({ esc, about, brand, games, websites, playLink, logo, logoOneLine, pyramid, pic });
+  const d = (await import(`./src/designs/${trial}.mjs`)).default({ esc, about, brand, games, websites, playLink, logo, logoOneLine, pyramid, pic, accounts: preview ? "" : process.env.ACCOUNTS ?? site.accounts, accountScript: read("src/account.js") });
   index = page({
     title: brand.name,
     ground: d.ground,
