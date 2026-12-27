@@ -62,6 +62,22 @@ export const games = [
       ["Plays on", "Computer or phone"],
     ],
   },
+  {
+    slug: "hxc",
+    title: "hXc",
+    logo: "img/hxc-logo.svg",
+    // No url on purpose: the game is private, with songs Sky may only share with friends. Without a url
+    // there is no Play button and no play page, and `status` shows instead. Don't put its songs or files in this repo.
+    status: "Private, for friends only",
+    image: "hxc",
+    alt: "A dark hall during a hardcore show, the band lit red and blue on stage, one person held up over the crowd while others dance",
+    text: "A 2000s hardcore show, played from the pit. Start a circle pit, two-step on the beat, crowd surf and stage dive, then spin kick your way through the breakdown. Get hit hard enough and you wake up in the parking lot.",
+    facts: [
+      ["Players", "One player"],
+      ["Controls", "Keyboard or touch"],
+      ["Plays on", "Computer or phone"],
+    ],
+  },
 ];
 
 export const websites = [

@@ -3,7 +3,7 @@ const grounds = { somebodystolethat: ["#a81616", "#fff"], "aii-coach": ["#e2e1dc
 import hangman from "../hangman.mjs";
 import account from "../account.mjs";
 export default ({ esc, about, brand, games, websites, playLink, logo, logoOneLine, pyramid, accounts, accountScript }) => {
-  const acct = accounts ? account({ esc, accounts, games }) : { button: "", html: "", css: "" };
+  const acct = accounts ? account({ esc, accounts, games: games.filter((g) => g.url) }) : { button: "", html: "", css: "" };
   const hang = hangman({ esc, brand, logo });
   const trailers = games.filter((g) => g.trailer);
   const watch = (g, label, look = "btn") => `<button class="${look}" type="button" data-trailer="${g.trailer.src}" data-poster="${g.trailer.poster}" data-title="${esc(g.title)} trailer">${label}</button>`;
@@ -11,7 +11,7 @@ export default ({ esc, about, brand, games, websites, playLink, logo, logoOneLin
     ? trailers.map((g) => ({ id: "video-" + g.slug, group: "Videos", thumb: `<img src="${g.trailer.poster}" alt="">`, name: g.title + " trailer", html: `<section class="slide full" id="video-${g.slug}" aria-label="${esc(g.title)} trailer"><img class="bg" src="${g.trailer.poster}" alt=""><div class="cap"><h2>${esc(g.title)} trailer</h2><p>More videos are on the way.</p><div class="act">${watch(g, "Watch")}</div></div></section>` }))
     : [{ id: "videos", group: "Videos", thumb: `<span class="py">${pyramid()}</span>`, name: "Videos", html: `<section class="slide site vids" id="videos" aria-label="Videos"><div class="cap"><h2>Videos soon</h2><p>The first ones will go up here.</p></div>${pyramid()}</section>` }];
   const items = [
-    ...games.map((g) => ({ id: g.slug, group: "Games", thumb: `<img src="img/${g.image}-800.webp" alt="">`, name: g.title, html: `<section class="slide full" id="${g.slug}" aria-label="${esc(g.title)}"><img class="bg" src="img/${g.image}.webp" alt="${esc(g.alt)}"><div class="cap"><h2>${g.logo ? `<img src="${g.logo}" alt="${esc(g.title)}">` : esc(g.title)}</h2><p>${esc(g.text)}</p><div class="act"><a class="btn" href="${playLink(g)}">Play</a>${g.trailer ? watch(g, "Watch trailer", "btn alt") : ""}<span>${esc(g.facts[0][1])}.<br>${esc(g.facts[2][1])}.</span></div></div></section>` })),
+    ...games.map((g) => ({ id: g.slug, group: "Games", thumb: `<img src="img/${g.image}-800.webp" alt="">`, name: g.title, html: `<section class="slide full" id="${g.slug}" aria-label="${esc(g.title)}"><img class="bg" src="img/${g.image}.webp" alt="${esc(g.alt)}"><div class="cap"><h2>${g.logo ? `<img src="${g.logo}" alt="${esc(g.title)}">` : esc(g.title)}</h2><p>${esc(g.text)}</p><div class="act">${g.url ? `<a class="btn" href="${playLink(g)}">Play</a>` : `<b class="status">${esc(g.status)}</b>`}${g.trailer ? watch(g, "Watch trailer", "btn alt") : ""}<span>${esc(g.facts[0][1])}.<br>${esc(g.facts[2][1])}.</span></div></div></section>` })),
     ...websites.map((w) => ({ id: "site-" + w.image, group: "Websites", thumb: `<img src="img/${w.image}-800.webp" alt="">`, name: w.title, html: `<section class="slide site" id="site-${w.image}" aria-label="${esc(w.title)}" style="background:${grounds[w.image][0]};color:${grounds[w.image][1]}"><div class="cap"><h2>${esc(w.title)}</h2><p>${esc(w.text)}</p><div class="act"><a class="btn" href="${w.url}">Visit</a></div></div><img class="shot" src="img/${w.image}.webp" alt="The ${esc(w.title)} home page"></section>` })),
     ...videos,
   ];
@@ -35,6 +35,7 @@ body{background:#000;color:#fff}
 .cap p{margin-top:12px;font-size:clamp(16px,1.500vw,20px);max-width:52ch}
 .act{display:flex;align-items:center;gap:22px;margin-top:20px;font-size:15px;line-height:1.4}
 .btn{background:#fff;color:#000;font-weight:800;font-size:20px;line-height:1;padding:18px 38px;text-decoration:none;flex:none}
+.status{flex:none;font-weight:800;font-size:20px;line-height:1.2}
 .btn:hover{background:${brand.colors.red};color:#fff}
 button.btn{border:0;cursor:pointer;font-family:inherit}
 .full .btn.alt{background:#000;color:#fff}.full .btn.alt:hover{background:${brand.colors.red}}
