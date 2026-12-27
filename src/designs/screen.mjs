@@ -82,6 +82,7 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 }
 @media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.about .pyramid{max-height:44vh}.base{display:block}.rail{padding-bottom:4px}.more{display:inline-block;padding:10px var(--gutter) calc(12px + env(safe-area-inset-bottom))}}
 @media(max-width:560px){.full::after{background:linear-gradient(#0009,#0000 16%,#0002 28%,#000b 50%,#000 74%)}.act{flex-wrap:wrap;gap:14px}.act .btn{padding:16px 24px;font-size:18px}.act span{flex-basis:100%}}
+@media(max-width:560px) and (max-height:740px){.cap h2 img.tall{height:84px}}
 @media(max-height:480px){.more{display:none}.rail h3{display:none}.rail button{width:72px}.full .cap p{display:none}.cap h2 img.tall{height:118px}}${hang.css}${acct.css}`,
     body: `<main><div class="screen">
 ${acct.button}
