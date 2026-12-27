@@ -52,6 +52,13 @@
       return [count(sum(by, (e) => e.matches), "match", "matches"), count(sum(by, (e) => e.wins), "win"), count(sum(by, (e) => e.elims), "elimination")].join(", ");
     },
   };
+  // A game only for friends: whether you are in, and for its owner, who is waiting.
+  const atDoor = async (g) => {
+    const at = "/profile/door/" + g.slug, me = await ask(at);
+    if (!me.owner) return { new: "Friends only. Ask to be let in", asked: "Waiting to be let in", in: "You're on the friends list", out: "Friends only" }[me.state] || "";
+    const waiting = (await ask(at + "/list")).friends.filter((f) => f.state === "asked").length;
+    return el("a", { href: g.url + "/friends", textContent: "Friends list" + (waiting ? ", " + waiting + " waiting" : "") });
+  };
   // The address for game news. It is only shown to its owner, who can change it or empty the box.
   let news = null;
   function newsForm() {
@@ -72,7 +79,7 @@
   async function look() {
     const mine = me, found = {};
     ask("/profile/email").then((got) => { if (me === mine && !busy && typed.news === undefined) { news = got.email; draw(); } }).catch(() => {});
-    await Promise.all(games.map(async (g) => { try { found[g.slug] = (await read[g.slug]?.()) || "Nothing played yet"; } catch { found[g.slug] = ""; } }));
+    await Promise.all(games.map(async (g) => { try { found[g.slug] = g.friends ? await atDoor(g) : (await read[g.slug]?.()) || "Nothing played yet"; } catch { found[g.slug] = ""; } }));
     if (me === mine) { careers = found; draw(); }
   }
   function enter(seat) { me = seat; careers = news = null; delete typed.news; look(); }
@@ -116,7 +123,7 @@
     if (me) {
       title.textContent = me.login;
       return body.replaceChildren(el("p", { textContent: "You are signed in to every game here. Your career follows you to any device." }),
-        el("dl", {}, ...games.map((g) => el("div", {}, el("dt", { textContent: g.title }), el("dd", {}, el("span", { textContent: careers ? careers[g.slug] : "Looking…" }))))), ...newsForm(),
+        el("dl", {}, ...games.map((g) => el("div", {}, el("dt", { textContent: g.title }), el("dd", {}, el("span", {}, careers ? careers[g.slug] : "Looking…"))))), ...newsForm(),
         el("div", { className: "stack" }, el("div", { className: "row" }, ...games.map((g) => el("a", { href: "play/" + g.slug + "/", textContent: "Play " + g.title, className: "main" })),
           button("Sign out", () => work(async () => { await ask("/profile/leave", { method: "POST" }); me = careers = news = null; delete typed.news; form = "enter"; return "You are signed out of every game in this browser."; })))));
     }
