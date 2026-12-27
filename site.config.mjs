@@ -52,6 +52,10 @@ export const games = [
   {
     slug: "pxb-duel",
     title: "PXB Duel",
+    // Made from public/assets/aistudio/pxb-logo_190482fe.png in duelv2, turned white.
+    logo: "img/pxb-duel-logo.webp",
+    // For logos about as tall as they are wide: shows them larger.
+    logoTall: true,
     url: "https://pxb.lefttohang.com",
     image: "pxb-duel",
     alt: "A paintball player sprinting up a green speedball field toward camouflage bunkers, with a crowd in the stands",
@@ -66,6 +70,7 @@ export const games = [
     slug: "hxc",
     title: "hXc",
     logo: "img/hxc-logo.svg",
+    logoTall: true,
     // No url on purpose: the game is private, with songs Sky may only share with friends. Without a url
     // there is no Play button and no play page, and `status` shows instead. Don't put its songs or files in this repo.
     status: "Private, for friends only",

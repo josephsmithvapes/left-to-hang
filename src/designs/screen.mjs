@@ -11,7 +11,7 @@ export default ({ esc, about, brand, games, websites, playLink, logo, logoOneLin
     ? trailers.map((g) => ({ id: "video-" + g.slug, group: "Videos", thumb: `<img src="${g.trailer.poster}" alt="">`, name: g.title + " trailer", html: `<section class="slide full" id="video-${g.slug}" aria-label="${esc(g.title)} trailer"><img class="bg" src="${g.trailer.poster}" alt=""><div class="cap"><h2>${esc(g.title)} trailer</h2><p>More videos are on the way.</p><div class="act">${watch(g, "Watch")}</div></div></section>` }))
     : [{ id: "videos", group: "Videos", thumb: `<span class="py">${pyramid()}</span>`, name: "Videos", html: `<section class="slide site vids" id="videos" aria-label="Videos"><div class="cap"><h2>Videos soon</h2><p>The first ones will go up here.</p></div>${pyramid()}</section>` }];
   const items = [
-    ...games.map((g) => ({ id: g.slug, group: "Games", thumb: `<img src="img/${g.image}-800.webp" alt="">`, name: g.title, html: `<section class="slide full" id="${g.slug}" aria-label="${esc(g.title)}"><img class="bg" src="img/${g.image}.webp" alt="${esc(g.alt)}"><div class="cap"><h2>${g.logo ? `<img src="${g.logo}" alt="${esc(g.title)}">` : esc(g.title)}</h2><p>${esc(g.text)}</p><div class="act">${g.url ? `<a class="btn" href="${playLink(g)}">Play</a>` : `<b class="status">${esc(g.status)}</b>`}${g.trailer ? watch(g, "Watch trailer", "btn alt") : ""}<span>${esc(g.facts[0][1])}.<br>${esc(g.facts[2][1])}.</span></div></div></section>` })),
+    ...games.map((g) => ({ id: g.slug, group: "Games", thumb: `<img src="img/${g.image}-800.webp" alt="">`, name: g.title, html: `<section class="slide full" id="${g.slug}" aria-label="${esc(g.title)}"><img class="bg" src="img/${g.image}.webp" alt="${esc(g.alt)}"><div class="cap"><h2>${g.logo ? `<img${g.logoTall ? ` class="tall"` : ""} src="${g.logo}" alt="${esc(g.title)}">` : esc(g.title)}</h2><p>${esc(g.text)}</p><div class="act">${g.url ? `<a class="btn" href="${playLink(g)}">Play</a>` : `<b class="status">${esc(g.status)}</b>`}${g.trailer ? watch(g, "Watch trailer", "btn alt") : ""}<span>${esc(g.facts[0][1])}.<br>${esc(g.facts[2][1])}.</span></div></div></section>` })),
     ...websites.map((w) => ({ id: "site-" + w.image, group: "Websites", thumb: `<img src="img/${w.image}-800.webp" alt="">`, name: w.title, html: `<section class="slide site" id="site-${w.image}" aria-label="${esc(w.title)}" style="background:${grounds[w.image][0]};color:${grounds[w.image][1]}"><div class="cap"><h2>${esc(w.title)}</h2><p>${esc(w.text)}</p><div class="act"><a class="btn" href="${w.url}">Visit</a></div></div><img class="shot" src="img/${w.image}.webp" alt="The ${esc(w.title)} home page"></section>` })),
     ...videos,
   ];
@@ -32,6 +32,7 @@ body{background:#000;color:#fff}
 .full .cap{position:absolute;z-index:1;left:var(--gutter);right:var(--gutter);bottom:clamp(20px,3vw,40px)}
 .cap h2{font:400 clamp(52px,8.400vw,132px)/1 Anton,Impact,sans-serif}
 .cap h2 img{height:clamp(80px,8.600vw,140px);width:auto;max-width:100%;object-fit:contain;object-position:0 50%}
+.cap h2 img.tall{height:clamp(150px,15vw,240px);filter:drop-shadow(0 0 7px #000)}
 .cap p{margin-top:12px;font-size:clamp(16px,1.500vw,20px);max-width:52ch}
 .act{display:flex;align-items:center;gap:22px;margin-top:20px;font-size:15px;line-height:1.4}
 .btn{background:#fff;color:#000;font-weight:800;font-size:20px;line-height:1;padding:18px 38px;text-decoration:none;flex:none}
@@ -81,7 +82,7 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 }
 @media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.about .pyramid{max-height:44vh}.base{display:block}.rail{padding-bottom:4px}.more{display:inline-block;padding:10px var(--gutter) calc(12px + env(safe-area-inset-bottom))}}
 @media(max-width:560px){.full::after{background:linear-gradient(#0009,#0000 16%,#0002 28%,#000b 50%,#000 74%)}.act{flex-wrap:wrap;gap:14px}.act .btn{padding:16px 24px;font-size:18px}.act span{flex-basis:100%}}
-@media(max-height:480px){.more{display:none}.rail h3{display:none}.rail button{width:72px}.full .cap p{display:none}}${hang.css}${acct.css}`,
+@media(max-height:480px){.more{display:none}.rail h3{display:none}.rail button{width:72px}.full .cap p{display:none}.cap h2 img.tall{height:118px}}${hang.css}${acct.css}`,
     body: `<main><div class="screen">
 ${acct.button}
 <div class="deck" id="deck" tabindex="0" role="region" aria-label="Work">
