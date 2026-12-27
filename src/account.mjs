@@ -2,7 +2,7 @@
 // src/account.js talks to it. It leaves a cookie on lefttohang.com that signs the player in to each game.
 export default ({ esc, accounts, games }) => ({
   button: `<button class="who" id="who" type="button">Sign in</button>`,
-  html: `<dialog class="acct" id="acct" aria-labelledby="acctTitle"><div class="in" data-server="${esc(accounts)}" data-games="${esc(JSON.stringify(games.map((g) => ({ slug: g.slug, title: g.title, url: g.url }))))}">
+  html: `<dialog class="acct" id="acct" aria-labelledby="acctTitle"><div class="in" data-server="${esc(accounts)}" data-games="${esc(JSON.stringify(games.map((g) => ({ slug: g.slug, title: g.title, url: g.url, friends: g.friends }))))}">
 <button class="shut" type="button">Close</button><h2 id="acctTitle"></h2><div id="acctBody"></div><p id="acctSay" role="status"></p></div></dialog>`,
   css: `
 .who{position:absolute;z-index:3;top:clamp(14px,2vw,28px);right:var(--gutter);min-height:46px;padding:0 20px;border:0;background:#000;color:#fff;font:600 17px/1 var(--text);cursor:pointer;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
