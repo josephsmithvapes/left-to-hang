@@ -88,9 +88,9 @@ ${acct.button}
 ${items.map((i) => i.html).join("\n")}
 </div>
 <div class="base"><nav class="rail" aria-label="Main">${groups.map((g) => `<div><h3>${g}${g === "Videos" && !trailers.length ? " soon" : ""}</h3><div class="set">${items.filter((i) => i.group === g).map((i) => `<button data-to="${i.id}" aria-label="${esc(i.name)}">${i.thumb}</button>`).join("")}</div></div>`).join("")}</nav>
-<a class="more" href="#hangman">Play hangman</a><a class="more" href="#about">About the studio</a></div></div>
-${hang.html}
+<a class="more" href="#about">About the studio</a><a class="more" href="#hangman">Play hangman</a></div></div>
 <section class="about" id="about"><div><h2>${esc(about.title)}</h2>${about.text.map((t) => `<p>${esc(t)}</p>`).join("")}</div>${pyramid()}</section>
+${hang.html}
 </main>
 <footer class="saying"><blockquote>We must, indeed, all hang together, or most assuredly we shall all hang separately.</blockquote><cite>~B.Franklin</cite></footer>${trailers.length ? `
 <dialog class="player" id="player"><button class="btn" type="button">Close</button><video controls playsinline preload="none"></video></dialog>` : ""}${acct.html}`,
