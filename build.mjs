@@ -8,6 +8,8 @@ import { pyramid, rays } from "./src/pyramid.mjs";
 
 // A game without a url can be seen but not opened. Only the live design (screen) shows those.
 const games = allGames.filter((g) => g.url);
+const tip = process.env.TIP ?? site.tip;
+if (tip && !/^https:\/\//.test(tip)) throw new Error("site.tip must start with https://");
 const preview = process.argv.includes("preview");
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -109,7 +111,7 @@ ${read("src/swing.js")}</script>`,
 const trial = ["flyer", "note", "screen"].find((d) => process.argv.includes(d)) || (site.design !== "signs" && site.design);
 let index = home;
 if (trial) {
-  const d = (await import(`./src/designs/${trial}.mjs`)).default({ esc, about, brand, games: trial === "screen" ? allGames : games, websites, playLink, logo, logoOneLine, pyramid, pic, accounts: preview ? "" : process.env.ACCOUNTS ?? site.accounts, accountScript: read("src/account.js") });
+  const d = (await import(`./src/designs/${trial}.mjs`)).default({ esc, about, brand, games: trial === "screen" ? allGames : games, websites, playLink, logo, logoOneLine, pyramid, pic, tip, accounts: preview ? "" : process.env.ACCOUNTS ?? site.accounts, accountScript: read("src/account.js") });
   index = page({
     title: brand.name,
     ground: d.ground,

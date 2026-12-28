@@ -2,7 +2,7 @@
 const grounds = { somebodystolethat: ["#a81616", "#fff"], "aii-coach": ["#e2e1dc", "#000"] };
 import hangman from "../hangman.mjs";
 import account from "../account.mjs";
-export default ({ esc, about, brand, games, websites, playLink, logo, logoOneLine, pyramid, accounts, accountScript }) => {
+export default ({ esc, about, brand, games, websites, playLink, logo, logoOneLine, pyramid, accounts, accountScript, tip }) => {
   const acct = accounts ? account({ esc, accounts, games: games.filter((g) => g.url) }) : { button: "", html: "", css: "" };
   const hang = hangman({ esc, brand, logo });
   const trailers = games.filter((g) => g.trailer);
@@ -90,10 +90,15 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 @media(max-width:560px){.full::after{background:linear-gradient(#0009,#0000 16%,#0002 28%,#000b 50%,#000 74%)}.act{flex-wrap:wrap;gap:14px}.act .btn{padding:16px 24px;font-size:18px}.act span{flex-basis:100%}}
 @media(max-width:560px) and (max-height:740px){.cap h2 img.tall{height:76px}.act{gap:10px 14px}}
 @media(max-width:374px){.act span{font-size:14px}}
-@media(max-height:480px){.more{display:none}.rail h3{display:none}.rail .set button{width:72px}.full .cap p{display:none}.cap h2 img.tall{height:118px}}${hang.css}${acct.css}`,
+@media(max-height:480px){.more{display:none}.rail h3{display:none}.rail .set button{width:72px}.full .cap p{display:none}.cap h2 img.tall{height:118px}}${hang.css}${acct.css}
+.corner{position:absolute;z-index:3;top:clamp(14px,2vw,28px);right:var(--gutter);display:flex;gap:8px;max-width:calc(100% - var(--gutter)*2 - 168px)}
+.corner .who{position:static;flex:0 1 auto;min-width:0;max-width:46vw}
+.tip{flex:none;display:grid;place-items:center;min-height:46px;padding:0 20px;background:${brand.colors.red};color:#fff;font:700 17px/1 var(--text);text-decoration:none;white-space:nowrap}
+.tip:hover{background:#fff;color:#000}
+@media(max-width:430px){.corner{gap:6px}.corner .who,.tip{padding:0 11px;font-size:16px}}`,
     body: `<main><div class="screen">
-${acct.button}
-<div class="deck" id="deck" tabindex="0" role="region" aria-label="Work">
+${acct.button || tip ? `<div class="corner">${tip ? `<a class="tip" href="${esc(tip)}" target="_blank" rel="noopener" aria-label="Leave a tip, opens in a new tab">$ Tip</a>` : ""}${acct.button}</div>
+` : ""}<div class="deck" id="deck" tabindex="0" role="region" aria-label="Work">
 <a class="brandbar logo" href="#${items[0].id}" aria-label="${esc(brand.name)}">${logoOneLine}</a>
 ${items.map((i) => i.html).join("\n")}
 </div>
