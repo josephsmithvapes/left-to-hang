@@ -32,6 +32,7 @@ export const about = {
   ],
 };
 
+// In facts, a third entry is something not available yet: it shows in gray. When it is, join it to the second.
 export const games = [
   {
     slug: "rpm-rc",
@@ -47,7 +48,7 @@ export const games = [
       ["Players", "1-10"],
       ["Controls", "Keyboard, gamepad or touch"],
       ["Platform", "Web (Pc, Phone, Tablet, Xbox Browser)"],
-      ["Price", "Free + Purchasable Cosmetics"],
+      ["Price", "Free", "+ Purchasable Cosmetics"],
     ],
   },
   {
@@ -66,7 +67,7 @@ export const games = [
       ["Players", "1-10"],
       ["Controls", "Keyboard and mouse, gamepad or touch"],
       ["Platform", "Web (Pc, Phone, Tablet, Xbox Browser)"],
-      ["Price", "Free + Purchasable Cosmetics"],
+      ["Price", "Free", "+ Purchasable Cosmetics"],
     ],
   },
   {
@@ -88,7 +89,7 @@ export const games = [
       ["Players", "1-10"],
       ["Controls", "Keyboard or touch"],
       ["Platform", "Web (Pc, Phone, Tablet, Xbox Browser)"],
-      ["Price", "Free + Purchasable Cosmetics"],
+      ["Price", "Free", "+ Purchasable Cosmetics"],
     ],
   },
 ];
