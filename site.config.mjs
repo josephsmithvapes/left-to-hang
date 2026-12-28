@@ -18,7 +18,7 @@ export const site = {
     "Games you can play in the browser, websites, and videos on the way.",
   // Where the games' accounts are kept: RPM RC's server. "" takes the account button away.
   accounts: "https://rpm.lefttohang.com",
-  // The page where people can leave a tip, starting with https:// (Ko-fi, PayPal, Stripe, Cash App and so on). It takes the
+  // The page where people can leave a tip, starting with https://. Sky chose Ko-fi. It takes the
   // payment; this site never does. "" hides the $ Tip button.
   tip: "",
   // Shown in the footer once filled in.
