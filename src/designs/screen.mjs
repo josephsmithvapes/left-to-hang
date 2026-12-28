@@ -2,8 +2,10 @@
 const grounds = { somebodystolethat: ["#a81616", "#fff"], "aii-coach": ["#e2e1dc", "#000"] };
 import hangman from "../hangman.mjs";
 import account from "../account.mjs";
-export default ({ esc, about, brand, games, websites, playLink, logo, logoOneLine, pyramid, accounts, accountScript, tip }) => {
+import tipWindow from "../tips.mjs";
+export default ({ esc, about, brand, games, websites, playLink, logo, logoOneLine, pyramid, accounts, accountScript, tip, tipNote }) => {
   const acct = accounts ? account({ esc, accounts, games: games.filter((g) => g.url) }) : { button: "", html: "", css: "" };
+  const tips = tip ? tipWindow({ esc, tip, note: tipNote }) : { button: "", html: "", css: "", script: "" };
   const hang = hangman({ esc, brand, logo });
   const trailers = games.filter((g) => g.trailer);
   const watch = (g, label, look = "btn") => `<button class="${look}" type="button" data-trailer="${g.trailer.src}" data-poster="${g.trailer.poster}" data-title="${esc(g.title)} trailer">${label}</button>`;
@@ -90,14 +92,14 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 @media(max-width:560px){.full::after{background:linear-gradient(#0009,#0000 16%,#0002 28%,#000b 50%,#000 74%)}.act{flex-wrap:wrap;gap:14px}.act .btn{padding:16px 24px;font-size:18px}.act span{flex-basis:100%}}
 @media(max-width:560px) and (max-height:740px){.cap h2 img.tall{height:76px}.act{gap:10px 14px}}
 @media(max-width:374px){.act span{font-size:14px}}
-@media(max-height:480px){.more{display:none}.rail h3{display:none}.rail .set button{width:72px}.full .cap p{display:none}.cap h2 img.tall{height:118px}}${hang.css}${acct.css}
+@media(max-height:480px){.more{display:none}.rail h3{display:none}.rail .set button{width:72px}.full .cap p{display:none}.cap h2 img.tall{height:118px}}${hang.css}${acct.css}${tips.css}
 .corner{position:absolute;z-index:3;top:clamp(14px,2vw,28px);right:var(--gutter);display:flex;gap:8px;max-width:calc(100% - var(--gutter)*2 - 168px)}
 .corner .who{position:static;flex:0 1 auto;min-width:0;max-width:46vw}
-.tip{flex:none;display:grid;place-items:center;min-height:46px;padding:0 20px;background:${brand.colors.red};color:#fff;font:700 17px/1 var(--text);text-decoration:none;white-space:nowrap}
+.tip{flex:none;min-height:46px;padding:0 20px;border:0;cursor:pointer;background:${brand.colors.red};color:#fff;font:700 17px/1 var(--text);white-space:nowrap}
 .tip:hover{background:#fff;color:#000}
 @media(max-width:430px){.corner{gap:6px}.corner .who,.tip{padding:0 11px;font-size:16px}}`,
     body: `<main><div class="screen">
-${acct.button || tip ? `<div class="corner">${tip ? `<a class="tip" href="${esc(tip)}" target="_blank" rel="noopener" aria-label="Leave a tip, opens in a new tab">$ Tip</a>` : ""}${acct.button}</div>
+${acct.button || tip ? `<div class="corner">${tips.button}${acct.button}</div>
 ` : ""}<div class="deck" id="deck" tabindex="0" role="region" aria-label="Work">
 <a class="brandbar logo" href="#${items[0].id}" aria-label="${esc(brand.name)}">${logoOneLine}</a>
 ${items.map((i) => i.html).join("\n")}
@@ -108,7 +110,7 @@ ${items.map((i) => i.html).join("\n")}
 ${hang.html}
 </main>
 <footer class="saying"><blockquote>We must, indeed, all hang together, or most assuredly we shall all hang separately.</blockquote><cite>~B.Franklin</cite></footer>${trailers.length ? `
-<dialog class="player" id="player"><button class="btn" type="button">Close</button><video controls playsinline preload="none"></video></dialog>` : ""}${acct.html}`,
+<dialog class="player" id="player"><button class="btn" type="button">Close</button><video controls playsinline preload="none"></video></dialog>` : ""}${acct.html}${tips.html}`,
     script: `{
   const deck = document.getElementById("deck"), slides = [...deck.querySelectorAll(".slide")], bar = document.querySelector(".brandbar");
   const buttons = [...document.querySelectorAll(".rail .set button")];
@@ -137,7 +139,7 @@ ${hang.html}
     player.querySelector("button").addEventListener("click", () => player.close());
     player.addEventListener("close", () => { film.pause(); film.removeAttribute("src"); film.load(); });
   }
-  addEventListener("keydown", (e) => { if (player?.open) return; if (e.key === "ArrowRight") { e.preventDefault(); go(now + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(now - 1); } });
+  addEventListener("keydown", (e) => { if (document.querySelector("dialog[open]")) return; if (e.key === "ArrowRight") { e.preventDefault(); go(now + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(now - 1); } });
   mark();
   // The games take turns. It waits for anyone who is doing something, and stays put on a website or a video.
   const TURN = 10000, REST = 30000, count = ${games.length}, hold = document.getElementById("hold"), top = document.querySelector(".screen");
@@ -157,6 +159,6 @@ ${hang.html}
     }, 500);
   }
 }
-${hang.script}${accounts ? "\n" + accountScript : ""}`,
+${hang.script}${tips.script}${accounts ? "\n" + accountScript : ""}`,
   };
 };

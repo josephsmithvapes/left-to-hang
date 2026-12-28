@@ -21,6 +21,9 @@ export const site = {
   // The page where people can leave a tip, starting with https://. Sky chose Ko-fi. It takes the
   // payment; this site never does. "" hides the $ Tip button.
   tip: "",
+  // The note in the window that the $ Tip button opens.
+  tipNote:
+    "These games are passion projects, and they're free to play. If you've enjoyed them and would like to chip in, tips help keep the servers running. Thank you for playing.",
   // Shown in the footer once filled in.
   email: "",
 };
