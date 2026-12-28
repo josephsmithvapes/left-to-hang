@@ -67,7 +67,7 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 .rail h3{font:600 14px/1 var(--text);margin-bottom:9px}
 .rail>div{flex:none}.rail h3{white-space:nowrap}
 .rail .set{display:flex;gap:8px}
-.rail button{all:unset;cursor:pointer;box-sizing:border-box;width:clamp(84px,8.600vw,132px);aspect-ratio:16/10;overflow:hidden;border:3px solid #000;outline:0 solid #fff;opacity:.62}
+.rail button{all:unset;cursor:pointer;box-sizing:border-box;width:clamp(84px,7.200vw,132px);aspect-ratio:16/10;overflow:hidden;border:3px solid #000;outline:0 solid #fff;opacity:.62}
 .rail button[aria-current=true]{outline:3px solid #fff;outline-offset:-1px;opacity:1}
 .rail button:hover{opacity:1}
 .rail button:focus-visible{outline:3px solid #7db2ff;opacity:1}

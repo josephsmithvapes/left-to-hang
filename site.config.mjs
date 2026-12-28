@@ -58,6 +58,7 @@ export const games = [
     logoTall: true,
     url: "https://pxb.lefttohang.com",
     image: "pxb-duel",
+    trailer: { src: "video/pxb-duel-trailer-1.mp4", poster: "video/pxb-duel-trailer-1.webp" },
     alt: "A paintball player sprinting up a green speedball field toward camouflage bunkers, with a crowd in the stands",
     text: "Speedball paintball, 1v1, 3v3 or 5v5, in five arenas from a pro field to an aircraft carrier. Slide into your bunker, snap shoot your way up, and play on after a hit if you think the refs missed it. Level up to unlock new moves.",
     facts: [
