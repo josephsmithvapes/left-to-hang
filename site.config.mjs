@@ -46,7 +46,8 @@ export const games = [
     facts: [
       ["Players", "1-10"],
       ["Controls", "Keyboard, gamepad or touch"],
-      ["Plays on", "Computer, phone or tablet"],
+      ["Platform", "Web (Pc, Phone, Tablet, Xbox Browser)"],
+      ["Price", "Free + Purchasable Cosmetics"],
     ],
   },
   {
@@ -64,7 +65,8 @@ export const games = [
     facts: [
       ["Players", "1-10"],
       ["Controls", "Keyboard and mouse, gamepad or touch"],
-      ["Plays on", "Computer or phone"],
+      ["Platform", "Web (Pc, Phone, Tablet, Xbox Browser)"],
+      ["Price", "Free + Purchasable Cosmetics"],
     ],
   },
   {
@@ -85,7 +87,8 @@ export const games = [
     facts: [
       ["Players", "1-10"],
       ["Controls", "Keyboard or touch"],
-      ["Plays on", "Computer or phone"],
+      ["Platform", "Web (Pc, Phone, Tablet, Xbox Browser)"],
+      ["Price", "Free + Purchasable Cosmetics"],
     ],
   },
 ];

@@ -82,7 +82,7 @@ footer cite{margin-top:14px}
 ${games.map((g) => `<article class="bill" id="${g.slug}"><div class="in">
   <div class="l"><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p></div>
   <div class="oval"><img src="img/note/${g.image}.webp" alt="${esc(g.alt)}"></div>
-  <div class="r"><a class="seal" href="${playLink(g)}" aria-label="Play ${esc(g.title)}">${rosette()}<b>Play</b></a><p>Players: ${esc(g.facts[0][1])}<br>${esc(g.facts[2][1])}</p></div>
+  <div class="r"><a class="seal" href="${playLink(g)}" aria-label="Play ${esc(g.title)}">${rosette()}<b>Play</b></a><p>${g.facts.filter(([k]) => k !== "Controls").map((f) => esc(f.join(": "))).join("<br>")}</p></div>
 </div></article>`).join("\n")}
 </section>
 <section class="stamps" id="websites"><h2>Websites</h2><ul>${websites.map((w) => `<li><a href="${w.url}">${pic(w.image, `The ${w.title} home page`, "(max-width: 620px) 100vw, 50vw")}<h3>${esc(w.title)}</h3></a><p>${esc(w.text)}</p></li>`).join("")}</ul></section>
