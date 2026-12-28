@@ -82,7 +82,7 @@
     await Promise.all(games.map(async (g) => { try { found[g.slug] = g.friends ? await atDoor(g) : (await read[g.slug]?.()) || "Nothing played yet"; } catch { found[g.slug] = ""; } }));
     if (me === mine) { careers = found; draw(); }
   }
-  function enter(seat) { me = seat; careers = news = null; delete typed.news; look(); }
+  function enter(seat) { me = seat; careers = news = null; delete typed.news; look(); palsSoon(); }
 
   const show = (kind) => { form = kind; line.textContent = ""; draw(); body.querySelector("input")?.focus(); };
   function fields() {
@@ -113,8 +113,26 @@
     f.onsubmit = (e) => { e.preventDefault(); work(async () => { await job(); delete typed.password; delete typed.recovery; delete typed.email; }); };
     return f;
   }
+  // Friends in every game, and invites to their rooms. The window comes from the accounts server (friends.js in rc-sim-club).
+  const pals = document.getElementById("pals");
+  let palsWindow = null, palsTry = 0;
+  const loadPals = () => (palsWindow ||= import(server + "/friends.js" + (palsTry++ ? "?" + palsTry : "")).then((m) => m.openFriends({
+    call: (path, data) => ask(path, { method: "POST", data }), login: () => me?.login || "",
+    count: (n) => { pals.textContent = n ? "Friends (" + n + ")" : "Friends"; },
+    look: { back: "#fff", ink: "#000", soft: "#555", line: "#0003", font: "var(--text)", head: "Anton, Impact, sans-serif", bold: "400" },
+  })).catch((e) => { palsWindow = null; throw e; }));
+  const palsSoon = () => { if (me) loadPals().catch(() => setTimeout(palsSoon, 120000)); };
+  pals.addEventListener("click", async () => {
+    pals.disabled = true; pals.textContent = "One moment";
+    const slow = setTimeout(() => (pals.textContent = "Waking up the server"), 4000);
+    let said = "Friends";
+    try { const w = await loadPals(); if (w.count) said = "Friends (" + w.count + ")"; w.open(); } catch { said = "Try again in a minute"; }
+    clearTimeout(slow); pals.disabled = false; pals.textContent = said;
+  });
   function draw() {
     who.textContent = me ? me.login : "Sign in";
+    pals.hidden = !me;
+    pals.style.setProperty("--who", who.offsetWidth + "px");
     if (code) {
       title.textContent = "You're in";
       return body.replaceChildren(el("p", { textContent: "Write down this recovery code. It is the only way back in if you forget your password." }), el("p", { className: "code", textContent: code }),
