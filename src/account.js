@@ -113,7 +113,7 @@
     f.onsubmit = (e) => { e.preventDefault(); work(async () => { await job(); delete typed.password; delete typed.recovery; delete typed.email; }); };
     return f;
   }
-  // Friends in every game, and invites to their rooms. The window comes from the accounts server (friends.js in rc-sim-club).
+  // Friends in every game, and invites to their rooms. The window comes from the accounts server (friends.js in lth-accounts).
   const pals = document.getElementById("pals");
   let palsWindow = null, palsTry = 0;
   const loadPals = () => (palsWindow ||= import(server + "/friends.js" + (palsTry++ ? "?" + palsTry : "")).then((m) => m.openFriends({

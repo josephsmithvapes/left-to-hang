@@ -1,4 +1,4 @@
-// The account window: one sign-in for every game. The games' accounts live on RPM RC's server, and
+// The account window: one sign-in for every game. The accounts live on the Left To Hang accounts server, and
 // src/account.js talks to it. It leaves a cookie on lefttohang.com that signs the player in to each game.
 export default ({ esc, accounts, games }) => ({
   button: `<button class="pals" id="pals" type="button" hidden>Friends</button><button class="who" id="who" type="button">Sign in</button>`,

@@ -16,8 +16,8 @@ export const site = {
   design: "screen",
   description:
     "Games you can play in the browser, websites, and videos on the way.",
-  // Where the games' accounts are kept: RPM RC's server. "" takes the account button away.
-  accounts: "https://rpm.lefttohang.com",
+  // Where the games' accounts are kept: the Left To Hang accounts server. "" takes the account button away.
+  accounts: "https://accounts.lefttohang.com",
   // Shown in the footer once filled in.
   email: "",
 };

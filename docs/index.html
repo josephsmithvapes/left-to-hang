@@ -183,7 +183,7 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 </section>
 </main>
 <footer class="saying"><blockquote>We must, indeed, all hang together, or most assuredly we shall all hang separately.</blockquote><cite>~B.Franklin</cite></footer>
-<dialog class="player" id="player"><button class="btn" type="button">Close</button><video controls playsinline preload="none"></video></dialog><dialog class="acct" id="acct" aria-labelledby="acctTitle"><div class="in" data-server="https://rpm.lefttohang.com" data-games="[{&quot;slug&quot;:&quot;rpm-rc&quot;,&quot;title&quot;:&quot;RPM RC&quot;,&quot;url&quot;:&quot;https://rpm.lefttohang.com&quot;},{&quot;slug&quot;:&quot;pxb-duel&quot;,&quot;title&quot;:&quot;PXB Duel&quot;,&quot;url&quot;:&quot;https://pxb.lefttohang.com&quot;},{&quot;slug&quot;:&quot;hxc&quot;,&quot;title&quot;:&quot;hXc&quot;,&quot;url&quot;:&quot;https://hxc.lefttohang.com&quot;,&quot;friends&quot;:true}]">
+<dialog class="player" id="player"><button class="btn" type="button">Close</button><video controls playsinline preload="none"></video></dialog><dialog class="acct" id="acct" aria-labelledby="acctTitle"><div class="in" data-server="https://accounts.lefttohang.com" data-games="[{&quot;slug&quot;:&quot;rpm-rc&quot;,&quot;title&quot;:&quot;RPM RC&quot;,&quot;url&quot;:&quot;https://rpm.lefttohang.com&quot;},{&quot;slug&quot;:&quot;pxb-duel&quot;,&quot;title&quot;:&quot;PXB Duel&quot;,&quot;url&quot;:&quot;https://pxb.lefttohang.com&quot;},{&quot;slug&quot;:&quot;hxc&quot;,&quot;title&quot;:&quot;hXc&quot;,&quot;url&quot;:&quot;https://hxc.lefttohang.com&quot;,&quot;friends&quot;:true}]">
 <button class="shut" type="button">Close</button><h2 id="acctTitle"></h2><div id="acctBody"></div><p id="acctSay" role="status"></p></div></dialog>
 <script>
 {
@@ -419,7 +419,7 @@ const HANGMAN = {"metal":[["Mastodon","Atlanta band that made a whole album abou
     f.onsubmit = (e) => { e.preventDefault(); work(async () => { await job(); delete typed.password; delete typed.recovery; delete typed.email; }); };
     return f;
   }
-  // Friends in every game, and invites to their rooms. The window comes from the accounts server (friends.js in rc-sim-club).
+  // Friends in every game, and invites to their rooms. The window comes from the accounts server (friends.js in lth-accounts).
   const pals = document.getElementById("pals");
   let palsWindow = null, palsTry = 0;
   const loadPals = () => (palsWindow ||= import(server + "/friends.js" + (palsTry++ ? "?" + palsTry : "")).then((m) => m.openFriends({
