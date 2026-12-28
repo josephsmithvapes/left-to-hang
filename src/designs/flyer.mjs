@@ -48,7 +48,7 @@ body{background:#fff;color:#000}
 ${games.map((g, i) => `<section class="act sheet${i % 2 ? "" : " dark"}" id="${g.slug}">
   ${line(g.title, "h2")}
   <a class="pic" href="${playLink(g)}" aria-label="Play ${esc(g.title)}" style="display:block">${ht(g.image, g.alt)}<img src="img/${g.image}.webp" alt=""></a>
-  <div class="row"><p>${esc(g.text)}</p><p class="who">${g.facts.map((f) => esc(f[1])).join(".<br>")}.</p><a class="go" href="${playLink(g)}">Play it</a></div>
+  <div class="row"><p>${esc(g.text)}</p><p class="who">${g.facts.map((f) => esc(f[0] === "Players" ? "Players: " + f[1] : f[1])).join("<br>")}</p><a class="go" href="${playLink(g)}">Play it</a></div>
 </section>`).join("\n")}
 <section class="act sheet dark" id="websites">
   ${line("Websites", "h2")}

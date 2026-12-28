@@ -44,7 +44,7 @@ export const games = [
     alt: "A driver's hands on a radio controller, looking over an indoor clay track with five buggies on the start line",
     text: "Race 1/10 scale RC cars on six tracks, from indoor clay to a mini golf course. The dirt ruts as you drive, the big jumps leave room for a flip, and you paint your own car in the pits. Race bots or friends, win a tournament or set the online record for your motor.",
     facts: [
-      ["Players", "1 to 10 players"],
+      ["Players", "1-10"],
       ["Controls", "Keyboard, gamepad or touch"],
       ["Plays on", "Computer, phone or tablet"],
     ],
@@ -61,7 +61,7 @@ export const games = [
     alt: "A paintball player sprinting up a green speedball field toward camouflage bunkers, with a crowd in the stands",
     text: "Speedball paintball, 1v1, 3v3 or 5v5, in five arenas from a pro field to an aircraft carrier. Slide into your bunker, snap shoot your way up, and play on after a hit if you think the refs missed it. Level up to unlock new moves.",
     facts: [
-      ["Players", "1 to 10 players"],
+      ["Players", "1-10"],
       ["Controls", "Keyboard and mouse, gamepad or touch"],
       ["Plays on", "Computer or phone"],
     ],
@@ -77,10 +77,12 @@ export const games = [
     status: "Friends only. Sign in to play.",
     friends: true,
     image: "hxc",
+    // Sky cleared the music in this video for public use (2026-12-28). That covers the video only, not the game's songs.
+    trailer: { src: "video/hxc-trailer-1.mp4", poster: "video/hxc-trailer-1.webp" },
     alt: "A dark hall during a hardcore show, the band lit red and blue on stage, one person held up over the crowd while others dance",
     text: "A 2000s hardcore show, played from the pit. Start a circle pit, two-step on the beat, crowd surf and stage dive, then windmill and spin kick through the breakdown. Hit too many people and security throws you out.",
     facts: [
-      ["Players", "1 to 10 players"],
+      ["Players", "1-10"],
       ["Controls", "Keyboard or touch"],
       ["Plays on", "Computer or phone"],
     ],
