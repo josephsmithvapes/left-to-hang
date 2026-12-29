@@ -141,22 +141,23 @@ ${hang.html}
   }
   addEventListener("keydown", (e) => { if (document.querySelector("dialog[open]")) return; if (e.key === "ArrowRight") { e.preventDefault(); go(now + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(now - 1); } });
   mark();
-  // The games take turns. It waits for anyone who is doing something, and stays put on a website or a video.
-  const TURN = 10000, REST = 30000, count = ${games.length}, hold = document.getElementById("hold"), top = document.querySelector(".screen");
+  // The games take turns. A touch, a scroll or a key starts the turn over, and it stays put on a website or a video.
+  // Phones keep :hover on the last button tapped, so only a real mouse counts as hovering.
+  const TURN = 10000, busy = (matchMedia("(hover: hover)").matches ? ".act :hover, " : "") + ".act :focus-visible", count = ${games.length}, hold = document.getElementById("hold"), top = document.querySelector(".screen");
   if (hold) {
-    let due = performance.now() + (location.hash ? REST : TURN), off = calm.matches;
+    let due = performance.now() + TURN, off = calm.matches;
     const show = () => { hold.classList.toggle("off", off); hold.setAttribute("aria-label", off ? "Change games by itself" : "Stop changing games by itself"); };
-    const wait = (ms) => { due = Math.max(due, performance.now() + ms); };
+    const wait = () => { due = performance.now() + TURN; };
     hold.hidden = false; show();
     hold.addEventListener("click", () => { off = !off; due = performance.now() + (off ? 0 : TURN); show(); });
-    for (const kind of ["pointerdown", "touchmove", "wheel", "keydown"]) top.addEventListener(kind, (e) => { if (!e.target.closest("#hold")) wait(REST); }, { passive: true });
-    addEventListener("keydown", (e) => { if (e.key.startsWith("Arrow")) wait(REST); });
+    for (const kind of ["pointerdown", "touchmove", "wheel", "keydown"]) top.addEventListener(kind, (e) => { if (!e.target.closest("#hold")) wait(); }, { passive: true });
+    addEventListener("keydown", (e) => { if (e.key.startsWith("Arrow")) wait(); });
     setInterval(() => {
       if (off) return;
-      if (document.hidden || document.querySelector("dialog[open]") || scrollY > innerHeight * .4 || slides[now].querySelector(".act :hover, .act :focus-visible")) return wait(TURN);
+      if (document.hidden || document.querySelector("dialog[open]") || scrollY > innerHeight * .4 || slides[now].querySelector(busy)) return wait();
       if (now >= count || performance.now() < due) return;
       go((now + 1) % count); due = performance.now() + TURN;
-    }, 500);
+    }, 100);
   }
 }
 ${hang.script}${tips.script}${accounts ? "\n" + accountScript : ""}`,
