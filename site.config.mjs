@@ -28,6 +28,13 @@ export const site = {
   email: "",
 };
 
+// lefttohang.com/thanks, for people who have just left a tip. Sky made the picture.
+export const thanks = {
+  title: "Thank you so much!",
+  text: ["Your tip helps me keep the servers up and the games free to play. It really means a lot.", "See you in the next one."],
+  alt: "The Left To Hang cast laughing over a game of poker on the deck of a yacht",
+};
+
 // The section between the work and the quote. Sky's own words.
 export const about = {
   title: "Left To Hang Studios",
