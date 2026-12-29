@@ -1,12 +1,14 @@
-// The account window: one sign-in for every game. The games' accounts live on RPM RC's server, and
+// The account window: one sign-in for every game. The accounts live on the Left To Hang accounts server, and
 // src/account.js talks to it. It leaves a cookie on lefttohang.com that signs the player in to each game.
 export default ({ esc, accounts, games }) => ({
-  button: `<button class="who" id="who" type="button">Sign in</button>`,
+  button: `<button class="pals" id="pals" type="button" hidden>Friends</button><button class="who" id="who" type="button">Sign in</button>`,
   html: `<dialog class="acct" id="acct" aria-labelledby="acctTitle"><div class="in" data-server="${esc(accounts)}" data-games="${esc(JSON.stringify(games.map((g) => ({ slug: g.slug, title: g.title, url: g.url, friends: g.friends }))))}">
 <button class="shut" type="button">Close</button><h2 id="acctTitle"></h2><div id="acctBody"></div><p id="acctSay" role="status"></p></div></dialog>`,
   css: `
-.who{position:absolute;z-index:3;top:clamp(14px,2vw,28px);right:var(--gutter);min-height:46px;padding:0 20px;border:0;background:#000;color:#fff;font:600 17px/1 var(--text);cursor:pointer;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.who:hover{background:#fff;color:#000}
+.who,.pals{min-height:46px;padding:0 20px;border:0;background:#000;color:#fff;font:600 17px/1 var(--text);cursor:pointer;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who:hover,.pals:hover{background:#fff;color:#000}
+.pals{flex:none}
+@media(max-width:560px){.pals{position:absolute;top:54px;right:0}}
 .acct{border:0;padding:0;margin:auto;width:min(560px,100vw - 32px);max-height:calc(100dvh - 32px);background:#fff;color:#000}
 .acct::backdrop{background:#000c}
 .acct .in{display:grid;padding:clamp(24px,5vw,44px)}
@@ -24,5 +26,5 @@ export default ({ esc, accounts, games }) => ({
 .acct .code{font:700 26px/1.3 var(--text);letter-spacing:.04em;overflow-wrap:anywhere;user-select:all}
 .acct dl{margin-top:20px}.acct dl div{grid-template-columns:minmax(0,1fr) auto;align-items:center;border-color:#0003;padding:12px 0}
 .acct dt{font-size:18px}.acct dd span{display:block}.acct dl a{font-weight:600}
-@media(max-height:480px){.who{min-height:44px}}`,
+@media(max-height:480px){.who,.pals{min-height:44px}}`,
 });

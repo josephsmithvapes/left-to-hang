@@ -16,8 +16,8 @@ export const site = {
   design: "screen",
   description:
     "Games you can play in the browser, websites, and videos on the way.",
-  // Where the games' accounts are kept: RPM RC's server. "" takes the account button away.
-  accounts: "https://rpm.lefttohang.com",
+  // Where the games' accounts are kept: the Left To Hang accounts server. "" takes the account button away.
+  accounts: "https://accounts.lefttohang.com",
   // Where people can leave a tip. PayPal's link comes from a donate button, whose finish address is /thanks/ and cancel
   // address /no-worries/. They take the payment; this site never does. Each button hides while its link is "", and
   // $ Tip hides when both are. These links are public: no secrets, and no email address in them.
