@@ -18,9 +18,10 @@ export const site = {
     "Games you can play in the browser, websites, and videos on the way.",
   // Where the games' accounts are kept: RPM RC's server. "" takes the account button away.
   accounts: "https://rpm.lefttohang.com",
-  // The page where people can leave a tip, starting with https://. Sky chose Ko-fi. It takes the
-  // payment; this site never does. "" hides the $ Tip button.
-  tip: "",
+  // Where people can leave a tip. PayPal's link comes from a donate button, whose finish address is /thanks/ and cancel
+  // address /no-worries/. They take the payment; this site never does. Each button hides while its link is "", and
+  // $ Tip hides when both are. These links are public: no secrets, and no email address in them.
+  tips: { paypal: "", kofi: "" },
   // The note in the window that the $ Tip button opens.
   tipNote:
     "These games are passion projects, and they're free to play. If you've enjoyed them and would like to chip in, tips help keep the servers running. Thank you for playing.",

@@ -3,9 +3,9 @@ const grounds = { somebodystolethat: ["#a81616", "#fff"], "aii-coach": ["#e2e1dc
 import hangman from "../hangman.mjs";
 import account from "../account.mjs";
 import tipWindow from "../tips.mjs";
-export default ({ esc, about, cast, brand, games, websites, playLink, logo, logoOneLine, pyramid, accounts, accountScript, tip, tipNote }) => {
+export default ({ esc, about, cast, brand, games, websites, playLink, logo, logoOneLine, pyramid, accounts, accountScript, tips: tipLinks, tipNote }) => {
   const acct = accounts ? account({ esc, accounts, games: games.filter((g) => g.url) }) : { button: "", html: "", css: "" };
-  const tips = tip ? tipWindow({ esc, tip, note: tipNote }) : { button: "", html: "", css: "", script: "" };
+  const tips = tipLinks.paypal || tipLinks.kofi ? tipWindow({ esc, links: tipLinks, note: tipNote }) : { button: "", html: "", css: "", script: "" };
   const hang = hangman({ esc, brand, logo });
   const trailers = games.filter((g) => g.trailer);
   const watch = (g, label, look = "btn") => `<button class="${look}" type="button" data-trailer="${g.trailer.src}" data-poster="${g.trailer.poster}" data-title="${esc(g.title)} trailer">${label}</button>`;
