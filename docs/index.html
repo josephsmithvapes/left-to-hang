@@ -155,6 +155,12 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 .acct dl{margin-top:20px}.acct dl div{grid-template-columns:minmax(0,1fr) auto;align-items:center;border-color:#0003;padding:12px 0}
 .acct dt{font-size:18px}.acct dd span{display:block}.acct dl a{font-weight:600}
 @media(max-height:480px){.who{min-height:44px}}
+.tip.stay{position:fixed;z-index:4;right:var(--gutter);bottom:calc(34px + env(safe-area-inset-bottom));box-shadow:0 0 0 2px #fff}
+.tip.stay.away{visibility:hidden}
+.base{padding-right:calc(var(--gutter) + 102px)}.base .more{padding-right:26px}.base .more:last-child{padding-right:0}
+@media(max-width:760px){.base{padding-right:0}.base .more{padding:15px var(--gutter) calc(17px + env(safe-area-inset-bottom))}.base .more+.more{padding-left:0}.tip.stay{bottom:calc(6px + env(safe-area-inset-bottom));min-height:44px}}
+@media(max-width:375px){.base .more{font-size:15px;padding-right:16px}.base .more+.more{padding-left:0;padding-right:0}.tip.stay{right:10px}}
+@media(max-height:480px){.base{padding-right:calc(var(--gutter) + 102px)}.tip.stay{bottom:calc(14px + env(safe-area-inset-bottom))}}
 #tips .why{margin-top:18px;font-size:19px;line-height:1.5}#tips .row{margin-top:26px}
 #tips a:focus-visible{outline:3px solid #000;outline-offset:3px}
 .corner{position:absolute;z-index:3;top:clamp(14px,2vw,28px);right:var(--gutter);display:flex;gap:8px;max-width:calc(100% - var(--gutter)*2 - 168px)}
@@ -197,7 +203,7 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 </main>
 <footer class="saying"><blockquote>We must, indeed, all hang together, or most assuredly we shall all hang separately.</blockquote><cite>~B.Franklin</cite></footer>
 <dialog class="player" id="player"><button class="btn" type="button">Close</button><video controls playsinline preload="none"></video></dialog><dialog class="acct" id="acct" aria-labelledby="acctTitle"><div class="in" data-server="https://rpm.lefttohang.com" data-games="[{&quot;slug&quot;:&quot;rpm-rc&quot;,&quot;title&quot;:&quot;RPM RC&quot;,&quot;url&quot;:&quot;https://rpm.lefttohang.com&quot;},{&quot;slug&quot;:&quot;pxb-duel&quot;,&quot;title&quot;:&quot;PXB Duel&quot;,&quot;url&quot;:&quot;https://pxb.lefttohang.com&quot;},{&quot;slug&quot;:&quot;hxc&quot;,&quot;title&quot;:&quot;hXc&quot;,&quot;url&quot;:&quot;https://hxc.lefttohang.com&quot;,&quot;friends&quot;:true}]">
-<button class="shut" type="button">Close</button><h2 id="acctTitle"></h2><div id="acctBody"></div><p id="acctSay" role="status"></p></div></dialog><dialog class="acct" id="tips" aria-labelledby="tipsTitle"><div class="in">
+<button class="shut" type="button">Close</button><h2 id="acctTitle"></h2><div id="acctBody"></div><p id="acctSay" role="status"></p></div></dialog><button class="tip stay" id="tipStay" type="button" aria-haspopup="dialog" aria-label="Leave a tip">$ Tip</button><dialog class="acct" id="tips" aria-labelledby="tipsTitle"><div class="in">
 <div class="ask"><h2 id="tipsTitle">Leave a tip</h2><p class="why">These games are passion projects, and they're free to play. If you've enjoyed them and would like to chip in, tips help keep the servers running. Thank you for playing.</p><div class="row"><a class="main" href="https://www.paypal.com/donate/?hosted_button_id=PN74SEZQXGBKQ">Tip with PayPal</a><a class="main" id="kofi" href="https://ko-fi.com/lefttohang" target="_blank" rel="noopener">Tip on Ko-fi</a></div></div>
 <div class="back" hidden><h2>Welcome back</h2><p class="why">Did you leave a tip?</p><div class="row"><a class="main" href="thanks/">Yes, I did</a><a href="no-worries/">Not this time</a></div></div><button class="shut" type="button">Close</button></div></dialog>
 <script>
@@ -324,7 +330,15 @@ const HANGMAN = {"metal":[["Mastodon","Atlanta band that made a whole album abou
   const tips = document.getElementById("tips");
   const [ask, back] = tips.querySelectorAll(".ask, .back");
   const show = (asked) => { ask.hidden = asked; back.hidden = !asked; };
-  document.getElementById("tip").addEventListener("click", () => { show(false); tips.showModal(); });
+  const stay = document.getElementById("tipStay");
+  for (const b of [stay, document.getElementById("tip")]) b.addEventListener("click", () => { show(false); tips.showModal(); });
+  const under = [...document.querySelectorAll(".hang button")];
+  const step = () => {
+    const a = stay.getBoundingClientRect();
+    stay.classList.toggle("away", under.some((u) => { const r = u.getBoundingClientRect(); return r.width && r.left < a.right + 6 && r.right > a.left - 6 && r.top < a.bottom + 6 && r.bottom > a.top - 6; }));
+  };
+  for (const kind of ["scroll", "resize", "click", "keyup"]) addEventListener(kind, () => requestAnimationFrame(step), { passive: true });
+  step();
   document.getElementById("kofi")?.addEventListener("click", () => show(true));
   tips.addEventListener("click", (e) => { if (e.target === tips || e.target.closest(".shut")) tips.close(); });
 }
