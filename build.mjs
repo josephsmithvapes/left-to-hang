@@ -3,9 +3,9 @@
 //   npm run build              the real site
 //   npm run build -- preview   links straight to each game instead of through its waiting page
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { brand, games as allGames, site, websites, about, thanks } from "./site.config.mjs";
+import { brand, games as allGames, site, websites, about, cast, pages } from "./site.config.mjs";
 import { pyramid, rays } from "./src/pyramid.mjs";
-import thanksPage from "./src/thanks.mjs";
+import notePage from "./src/note-page.mjs";
 
 // A game without a url can be seen but not opened. Only the live design (screen) shows those.
 const games = allGames.filter((g) => g.url);
@@ -112,7 +112,7 @@ ${read("src/swing.js")}</script>`,
 const trial = ["flyer", "note", "screen"].find((d) => process.argv.includes(d)) || (site.design !== "signs" && site.design);
 let index = home;
 if (trial) {
-  const d = (await import(`./src/designs/${trial}.mjs`)).default({ esc, about, brand, games: trial === "screen" ? allGames : games, websites, playLink, logo, logoOneLine, pyramid, pic, tip, tipNote: site.tipNote, accounts: preview ? "" : process.env.ACCOUNTS ?? site.accounts, accountScript: read("src/account.js") });
+  const d = (await import(`./src/designs/${trial}.mjs`)).default({ esc, about, cast, brand, games: trial === "screen" ? allGames : games, websites, playLink, logo, logoOneLine, pyramid, pic, tip, tipNote: site.tipNote, accounts: preview ? "" : process.env.ACCOUNTS ?? site.accounts, accountScript: read("src/account.js") });
   index = page({
     title: brand.name,
     ground: d.ground,
@@ -139,9 +139,11 @@ ${read("src/wait.js")}</script>`,
     }));
   }
 if (!preview) {
-  const t = thanksPage({ esc, brand, logoOneLine, thanks });
-  mkdirSync(new URL("thanks/", out));
-  writeFileSync(new URL("thanks/index.html", out), page({ title: `Thank you from ${brand.name}`, base: "../", head: `<meta name="robots" content="noindex">\n<style>${t.css}</style>\n`, body: t.body }));
+  for (const [path, words] of Object.entries(pages)) {
+    const t = notePage({ esc, brand, logoOneLine, words });
+    mkdirSync(new URL(path + "/", out));
+    writeFileSync(new URL(path + "/index.html", out), page({ title: `${words.title} ${brand.name}`, base: "../", head: `<meta name="robots" content="noindex">\n<style>${t.css}</style>\n`, body: t.body }));
+  }
   writeFileSync(new URL(".nojekyll", out), "");
   if (site.url) writeFileSync(new URL("CNAME", out), new URL(site.url).hostname + "\n");
 }
