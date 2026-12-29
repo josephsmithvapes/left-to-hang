@@ -3,11 +3,17 @@
 //   npm run build              the real site
 //   npm run build -- preview   links straight to each game instead of through its waiting page
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { brand, games as allGames, site, websites, about } from "./site.config.mjs";
+import { brand, games as allGames, site, websites, about, cast, pages } from "./site.config.mjs";
 import { pyramid, rays } from "./src/pyramid.mjs";
+import notePage from "./src/note-page.mjs";
 
 // A game without a url can be seen but not opened. Only the live design (screen) shows those.
 const games = allGames.filter((g) => g.url);
+// PAYPAL=<link> and KOFI=<link> try the tip window out without changing the site's settings.
+const tips = { paypal: process.env.PAYPAL ?? site.tips.paypal, kofi: process.env.KOFI ?? site.tips.kofi };
+if (tips.paypal && !/^https:\/\/www\.paypal\.com\//.test(tips.paypal)) throw new Error("site.tips.paypal must start with https://www.paypal.com/");
+if (tips.kofi && !/^https:\/\/ko-fi\.com\//.test(tips.kofi)) throw new Error("site.tips.kofi must start with https://ko-fi.com/");
+if (/@|%40/.test(tips.paypal + tips.kofi)) throw new Error("A tip link has an email address in it, and this site is public");
 const preview = process.argv.includes("preview");
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -109,7 +115,7 @@ ${read("src/swing.js")}</script>`,
 const trial = ["flyer", "note", "screen"].find((d) => process.argv.includes(d)) || (site.design !== "signs" && site.design);
 let index = home;
 if (trial) {
-  const d = (await import(`./src/designs/${trial}.mjs`)).default({ esc, about, brand, games: trial === "screen" ? allGames : games, websites, playLink, logo, logoOneLine, pyramid, pic, accounts: preview ? "" : process.env.ACCOUNTS ?? site.accounts, accountScript: read("src/account.js") });
+  const d = (await import(`./src/designs/${trial}.mjs`)).default({ esc, about, cast, brand, games: trial === "screen" ? allGames : games, websites, playLink, logo, logoOneLine, pyramid, pic, tips, tipNote: site.tipNote, accounts: preview ? "" : process.env.ACCOUNTS ?? site.accounts, accountScript: read("src/account.js") });
   index = page({
     title: brand.name,
     ground: d.ground,
@@ -136,6 +142,11 @@ ${read("src/wait.js")}</script>`,
     }));
   }
 if (!preview) {
+  for (const [path, words] of Object.entries(pages)) {
+    const t = notePage({ esc, brand, logoOneLine, words });
+    mkdirSync(new URL(path + "/", out));
+    writeFileSync(new URL(path + "/index.html", out), page({ title: `${words.title} ${brand.name}`, base: "../", head: `<meta name="robots" content="noindex">\n<style>${t.css}</style>\n`, body: t.body }));
+  }
   writeFileSync(new URL(".nojekyll", out), "");
   if (site.url) writeFileSync(new URL("CNAME", out), new URL(site.url).hostname + "\n");
 }

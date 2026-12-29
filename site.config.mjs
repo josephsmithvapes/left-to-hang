@@ -18,8 +18,31 @@ export const site = {
     "Games you can play in the browser, websites, and videos on the way.",
   // Where the games' accounts are kept: the Left To Hang accounts server. "" takes the account button away.
   accounts: "https://accounts.lefttohang.com",
+  // Where people can leave a tip. PayPal's link comes from a donate button, whose finish address is /thanks/ and cancel
+  // address /no-worries/. They take the payment; this site never does. Each button hides while its link is "", and
+  // $ Tip hides when both are. These links are public: no secrets, and no email address in them.
+  tips: { paypal: "https://www.paypal.com/donate/?hosted_button_id=PN74SEZQXGBKQ", kofi: "https://ko-fi.com/lefttohang" },
+  // The note in the window that the $ Tip button opens.
+  tipNote:
+    "These games are passion projects, and they're free to play. If you've enjoyed them and would like to chip in, tips help keep the servers running. Thank you for playing.",
   // Shown in the footer once filled in.
   email: "",
+};
+
+// Two pages of their own: /thanks after a tip, and /no-worries for people who decide not to. Sky made the cast picture.
+export const pages = {
+  thanks: {
+    title: "Thank you so much!",
+    text: ["Your tip helps me keep the servers up and the games free to play. It really means a lot.", "See you in the next one."],
+    image: "cast.webp",
+    alt: "Young Gus in a tuxedo, Icy Mae and Big Don laughing over a game of poker on the deck of a yacht",
+  },
+  "no-worries": {
+    title: "No worries at all!",
+    text: ["The games are free to play whether you tip or not. Thanks for stopping by and giving them a go.", "Come play any time."],
+    image: "rpm-rc.webp",
+    alt: "",
+  },
 };
 
 // The section between the work and the quote. Sky's own words.
@@ -29,6 +52,18 @@ export const about = {
     "Left To Hang Studios. Solo builder turning memories of forgotten times into oddly enjoyable games, videos, and media.",
     "Right now you can race RC buggies on clay in RPM RC, or fight for the 50 on a speedball field in PXB Duel. Both run in your browser, and you can bring friends to either one.",
     "The work is fed by a desire for authentic experiences across various mediums. Share if you had fun.",
+  ],
+};
+
+// The section after About. Sky named the three and made the picture. What it says about them comes from the games.
+export const cast = {
+  title: "Meet the cast",
+  text: "They're in all of our games in some way or another.",
+  alt: "Young Gus in a tuxedo, Icy Mae and Big Don laughing over a game of poker on the deck of a yacht",
+  people: [
+    ["Big Don", "The one with the beard. Plays the back in PXB Duel, slower than everyone else but loaded with more paint."],
+    ["Icy Mae", "Silver ponytail, patchwork sleeves and fingerless gloves, at the RC track and the poker table."],
+    ["Young Gus", "Cleaned up for poker night. At the RC track, it's a headband and a camo hoodie with the sleeves torn off."],
   ],
 };
 

@@ -5,10 +5,10 @@ export default ({ esc, accounts, games }) => ({
   html: `<dialog class="acct" id="acct" aria-labelledby="acctTitle"><div class="in" data-server="${esc(accounts)}" data-games="${esc(JSON.stringify(games.map((g) => ({ slug: g.slug, title: g.title, url: g.url, friends: g.friends }))))}">
 <button class="shut" type="button">Close</button><h2 id="acctTitle"></h2><div id="acctBody"></div><p id="acctSay" role="status"></p></div></dialog>`,
   css: `
-.who,.pals{position:absolute;z-index:3;top:clamp(14px,2vw,28px);right:var(--gutter);min-height:46px;padding:0 20px;border:0;background:#000;color:#fff;font:600 17px/1 var(--text);cursor:pointer;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pals{right:calc(var(--gutter) + var(--who,120px) + 8px)}
+.who,.pals{min-height:46px;padding:0 20px;border:0;background:#000;color:#fff;font:600 17px/1 var(--text);cursor:pointer;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .who:hover,.pals:hover{background:#fff;color:#000}
-@media(max-width:560px){.pals{right:var(--gutter);top:calc(clamp(14px,2vw,28px) + 54px)}}
+.pals{flex:none}
+@media(max-width:560px){.pals{position:absolute;top:54px;right:0}}
 .acct{border:0;padding:0;margin:auto;width:min(560px,100vw - 32px);max-height:calc(100dvh - 32px);background:#fff;color:#000}
 .acct::backdrop{background:#000c}
 .acct .in{display:grid;padding:clamp(24px,5vw,44px)}

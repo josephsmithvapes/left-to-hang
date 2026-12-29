@@ -132,7 +132,6 @@
   function draw() {
     who.textContent = me ? me.login : "Sign in";
     pals.hidden = !me;
-    pals.style.setProperty("--who", who.offsetWidth + "px");
     if (code) {
       title.textContent = "You're in";
       return body.replaceChildren(el("p", { textContent: "Write down this recovery code. It is the only way back in if you forget your password." }), el("p", { className: "code", textContent: code }),

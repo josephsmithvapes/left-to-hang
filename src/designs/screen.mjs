@@ -2,8 +2,10 @@
 const grounds = { somebodystolethat: ["#a81616", "#fff"], "aii-coach": ["#e2e1dc", "#000"] };
 import hangman from "../hangman.mjs";
 import account from "../account.mjs";
-export default ({ esc, about, brand, games, websites, playLink, logo, logoOneLine, pyramid, accounts, accountScript }) => {
+import tipWindow from "../tips.mjs";
+export default ({ esc, about, cast, brand, games, websites, playLink, logo, logoOneLine, pyramid, accounts, accountScript, tips: tipLinks, tipNote }) => {
   const acct = accounts ? account({ esc, accounts, games: games.filter((g) => g.url) }) : { button: "", html: "", css: "" };
+  const tips = tipLinks.paypal || tipLinks.kofi ? tipWindow({ esc, links: tipLinks, note: tipNote }) : { button: "", html: "", css: "", script: "" };
   const hang = hangman({ esc, brand, logo });
   const trailers = games.filter((g) => g.trailer);
   const watch = (g, label, look = "btn") => `<button class="${look}" type="button" data-trailer="${g.trailer.src}" data-poster="${g.trailer.poster}" data-title="${esc(g.title)} trailer">${label}</button>`;
@@ -67,6 +69,13 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 .about p{margin-top:22px;max-width:58ch;font-size:clamp(17px,1.400vw,20px);line-height:1.6}
 .about h2+p{margin-top:32px}
 .about .pyramid{width:100%;height:auto;max-height:62vh}
+.crew{background:#e2e1dc;color:#000;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,104px);align-items:center;padding:clamp(72px,9vw,136px) var(--gutter)}
+.crew img{display:block;width:100%;height:auto}
+.crew h2{font:400 clamp(44px,5.600vw,88px)/1.05 Anton,Impact,sans-serif}
+.crew p{margin-top:8px;max-width:50ch;font-size:clamp(17px,1.400vw,20px);line-height:1.6}
+.crew h2+p{margin-top:20px}
+.crew h3{margin-top:28px;font:400 clamp(26px,2.200vw,34px)/1.1 Anton,Impact,sans-serif;color:${brand.colors.red}}
+@media(max-width:760px){.crew{grid-template-columns:minmax(0,1fr)}}
 .saying{background:#000;padding:clamp(72px,9vw,128px) var(--gutter) clamp(56px,6vw,88px)}
 .saying cite{margin-top:20px;font-size:17px}
 .rail::-webkit-scrollbar{display:none}
@@ -90,20 +99,26 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 @media(max-width:560px){.full::after{background:linear-gradient(#0009,#0000 16%,#0002 28%,#000b 50%,#000 74%)}.act{flex-wrap:wrap;gap:14px}.act .btn{padding:16px 24px;font-size:18px}.act span{flex-basis:100%}}
 @media(max-width:560px) and (max-height:740px){.cap h2 img.tall{height:76px}.act{gap:10px 14px}}
 @media(max-width:374px){.act span{font-size:14px}}
-@media(max-height:480px){.more{display:none}.rail h3{display:none}.rail .set button{width:72px}.full .cap p{display:none}.cap h2 img.tall{height:118px}}${hang.css}${acct.css}`,
+@media(max-height:480px){.more{display:none}.rail h3{display:none}.rail .set button{width:72px}.full .cap p{display:none}.cap h2 img.tall{height:118px}}${hang.css}${acct.css}${tips.css}
+.corner{position:absolute;z-index:3;top:clamp(14px,2vw,28px);right:var(--gutter);display:flex;gap:8px;max-width:calc(100% - var(--gutter)*2 - 168px)}
+.corner .who{position:static;flex:0 1 auto;min-width:0;max-width:46vw}
+.tip{flex:none;min-height:46px;padding:0 20px;border:0;cursor:pointer;background:${brand.colors.red};color:#fff;font:700 17px/1 var(--text);white-space:nowrap}
+.tip:hover{background:#fff;color:#000}
+@media(max-width:430px){.corner{gap:6px}.corner .who,.tip{padding:0 11px;font-size:16px}}`,
     body: `<main><div class="screen">
-${acct.button}
-<div class="deck" id="deck" tabindex="0" role="region" aria-label="Work">
+${acct.button || tip ? `<div class="corner">${tips.button}${acct.button}</div>
+` : ""}<div class="deck" id="deck" tabindex="0" role="region" aria-label="Work">
 <a class="brandbar logo" href="#${items[0].id}" aria-label="${esc(brand.name)}">${logoOneLine}</a>
 ${items.map((i) => i.html).join("\n")}
 </div>
 <div class="base"><nav class="rail" aria-label="Main">${groups.map((g) => `<div><h3>${g}${g === "Videos" && !trailers.length ? " soon" : ""}${g === "Games" && games.length > 1 ? `<button class="hold" id="hold" type="button" aria-label="Stop changing games by itself" hidden></button>` : ""}</h3><div class="set">${items.filter((i) => i.group === g).map((i) => `<button data-to="${i.id}" aria-label="${esc(i.name)}">${i.thumb}</button>`).join("")}</div></div>`).join("")}</nav>
 <a class="more" href="#about">About the studio</a><a class="more" href="#hangman">Play hangman</a></div></div>
 <section class="about" id="about"><div><h2>${esc(about.title)}</h2>${about.text.map((t) => `<p>${esc(t)}</p>`).join("")}</div>${pyramid()}</section>
+<section class="crew" id="cast"><img src="img/cast.webp" width="1024" height="1024" loading="lazy" alt="${esc(cast.alt)}"><div><h2>${esc(cast.title)}</h2><p>${esc(cast.text)}</p>${cast.people.map(([n, t]) => `<h3>${esc(n)}</h3><p>${esc(t)}</p>`).join("")}</div></section>
 ${hang.html}
 </main>
 <footer class="saying"><blockquote>We must, indeed, all hang together, or most assuredly we shall all hang separately.</blockquote><cite>~B.Franklin</cite></footer>${trailers.length ? `
-<dialog class="player" id="player"><button class="btn" type="button">Close</button><video controls playsinline preload="none"></video></dialog>` : ""}${acct.html}`,
+<dialog class="player" id="player"><button class="btn" type="button">Close</button><video controls playsinline preload="none"></video></dialog>` : ""}${acct.html}${tips.html}`,
     script: `{
   const deck = document.getElementById("deck"), slides = [...deck.querySelectorAll(".slide")], bar = document.querySelector(".brandbar");
   const buttons = [...document.querySelectorAll(".rail .set button")];
@@ -132,26 +147,27 @@ ${hang.html}
     player.querySelector("button").addEventListener("click", () => player.close());
     player.addEventListener("close", () => { film.pause(); film.removeAttribute("src"); film.load(); });
   }
-  addEventListener("keydown", (e) => { if (player?.open) return; if (e.key === "ArrowRight") { e.preventDefault(); go(now + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(now - 1); } });
+  addEventListener("keydown", (e) => { if (document.querySelector("dialog[open]")) return; if (e.key === "ArrowRight") { e.preventDefault(); go(now + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(now - 1); } });
   mark();
-  // The games take turns. It waits for anyone who is doing something, and stays put on a website or a video.
-  const TURN = 10000, REST = 30000, count = ${games.length}, hold = document.getElementById("hold"), top = document.querySelector(".screen");
+  // The games take turns. A touch, a scroll or a key starts the turn over, and it stays put on a website or a video.
+  // Phones keep :hover on the last button tapped, so only a real mouse counts as hovering.
+  const TURN = 10000, busy = (matchMedia("(hover: hover)").matches ? ".act :hover, " : "") + ".act :focus-visible", count = ${games.length}, hold = document.getElementById("hold"), top = document.querySelector(".screen");
   if (hold) {
-    let due = performance.now() + (location.hash ? REST : TURN), off = calm.matches;
+    let due = performance.now() + TURN, off = calm.matches;
     const show = () => { hold.classList.toggle("off", off); hold.setAttribute("aria-label", off ? "Change games by itself" : "Stop changing games by itself"); };
-    const wait = (ms) => { due = Math.max(due, performance.now() + ms); };
+    const wait = () => { due = performance.now() + TURN; };
     hold.hidden = false; show();
     hold.addEventListener("click", () => { off = !off; due = performance.now() + (off ? 0 : TURN); show(); });
-    for (const kind of ["pointerdown", "touchmove", "wheel", "keydown"]) top.addEventListener(kind, (e) => { if (!e.target.closest("#hold")) wait(REST); }, { passive: true });
-    addEventListener("keydown", (e) => { if (e.key.startsWith("Arrow")) wait(REST); });
+    for (const kind of ["pointerdown", "touchmove", "wheel", "keydown"]) top.addEventListener(kind, (e) => { if (!e.target.closest("#hold")) wait(); }, { passive: true });
+    addEventListener("keydown", (e) => { if (e.key.startsWith("Arrow")) wait(); });
     setInterval(() => {
       if (off) return;
-      if (document.hidden || document.querySelector("dialog[open]") || scrollY > innerHeight * .4 || slides[now].querySelector(".act :hover, .act :focus-visible")) return wait(TURN);
+      if (document.hidden || document.querySelector("dialog[open]") || scrollY > innerHeight * .4 || slides[now].querySelector(busy)) return wait();
       if (now >= count || performance.now() < due) return;
       go((now + 1) % count); due = performance.now() + TURN;
-    }, 500);
+    }, 100);
   }
 }
-${hang.script}${accounts ? "\n" + accountScript : ""}`,
+${hang.script}${tips.script}${accounts ? "\n" + accountScript : ""}`,
   };
 };
