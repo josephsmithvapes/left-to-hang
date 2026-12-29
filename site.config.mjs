@@ -78,6 +78,7 @@ export const games = [
     // Shown in place of the name when set. Use the version for dark backgrounds.
     logo: "img/rpm-rc-logo.svg",
     url: "https://rpm.lefttohang.com",
+    app: true,
     image: "rpm-rc",
     trailer: { src: "video/rpm-rc-trailer-4.mp4", poster: "video/rpm-rc-trailer-4.webp" },
     alt: "A driver's hands on a radio controller, looking over an indoor clay track with five buggies on the start line",
@@ -115,6 +116,7 @@ export const games = [
     logo: "img/hxc-logo.svg",
     logoTall: true,
     url: "https://hxc.lefttohang.com",
+    app: true,
     // Its songs may only be shared with friends, so its own server checks a friends list before it sends anything.
     // Don't put its songs, lyrics or game files in this repo.
     status: "Friends only. Sign in to play.",
