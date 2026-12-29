@@ -6,6 +6,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { brand, games as allGames, site, websites, about, cast, pages } from "./site.config.mjs";
 import { pyramid, rays } from "./src/pyramid.mjs";
 import notePage from "./src/note-page.mjs";
+import installPage from "./src/install-page.mjs";
 
 // A game without a url can be seen but not opened. Only the live design (screen) shows those.
 const games = allGames.filter((g) => g.url);
@@ -115,7 +116,7 @@ ${read("src/swing.js")}</script>`,
 const trial = ["flyer", "note", "screen"].find((d) => process.argv.includes(d)) || (site.design !== "signs" && site.design);
 let index = home;
 if (trial) {
-  const d = (await import(`./src/designs/${trial}.mjs`)).default({ esc, about, cast, brand, games: trial === "screen" ? allGames : games, websites, playLink, logo, logoOneLine, pyramid, pic, tips, tipNote: site.tipNote, accounts: preview ? "" : process.env.ACCOUNTS ?? site.accounts, accountScript: read("src/account.js") });
+  const d = (await import(`./src/designs/${trial}.mjs`)).default({ esc, about, cast, brand, games: trial === "screen" ? allGames : games, websites, playLink, installLink: (g) => (!preview && g.url && (g.app || process.env.APPS === "all") ? `install/?g=${g.slug}` : ""), logo, logoOneLine, pyramid, pic, tips, tipNote: site.tipNote, accounts: preview ? "" : process.env.ACCOUNTS ?? site.accounts, accountScript: read("src/account.js") });
   index = page({
     title: brand.name,
     ground: d.ground,
@@ -146,6 +147,13 @@ if (!preview) {
     const t = notePage({ esc, brand, logoOneLine, words });
     mkdirSync(new URL(path + "/", out));
     writeFileSync(new URL(path + "/index.html", out), page({ title: `${words.title} ${brand.name}`, base: "../", head: `<meta name="robots" content="noindex">\n<style>${t.css}</style>\n`, body: t.body }));
+  }
+  // APPS=all shows every game on the guide, to try it out before a game is ready for it.
+  const apps = games.filter((g) => g.app || process.env.APPS === "all");
+  if (apps.length) {
+    const t = installPage({ esc, brand, logoOneLine, games: apps });
+    mkdirSync(new URL("install/", out));
+    writeFileSync(new URL("install/index.html", out), page({ title: `Play full screen, ${brand.name}`, base: "../", head: `<style>${t.css}</style>\n`, body: `${t.body}\n<script>\n${t.script}\n</script>` }));
   }
   writeFileSync(new URL(".nojekyll", out), "");
   if (site.url) writeFileSync(new URL("CNAME", out), new URL(site.url).hostname + "\n");

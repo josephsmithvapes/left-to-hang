@@ -4,7 +4,7 @@ import hangman from "../hangman.mjs";
 import account from "../account.mjs";
 import tipWindow from "../tips.mjs";
 import castWalk from "../walk.mjs";
-export default ({ esc, about, cast, brand, games, websites, playLink, logo, logoOneLine, pyramid, accounts, accountScript, tips: tipLinks, tipNote }) => {
+export default ({ esc, about, cast, brand, games, websites, playLink, installLink, logo, logoOneLine, pyramid, accounts, accountScript, tips: tipLinks, tipNote }) => {
   const acct = accounts ? account({ esc, accounts, games: games.filter((g) => g.url) }) : { button: "", html: "", css: "" };
   const tips = tipLinks.paypal || tipLinks.kofi ? tipWindow({ esc, links: tipLinks, note: tipNote }) : { button: "", html: "", css: "", script: "" };
   const walk = castWalk({ esc, names: cast.walk, alt: cast.walkAlt });
@@ -15,7 +15,7 @@ export default ({ esc, about, cast, brand, games, websites, playLink, logo, logo
     ? trailers.map((g) => ({ id: "video-" + g.slug, group: "Videos", thumb: `<img src="${g.trailer.poster}" alt="">`, name: g.title + " trailer", html: `<section class="slide full" id="video-${g.slug}" aria-label="${esc(g.title)} trailer"><img class="bg" src="${g.trailer.poster}" alt=""><div class="cap"><h2>${esc(g.title)} trailer</h2><p>More videos are on the way.</p><div class="act">${watch(g, "Watch")}</div></div></section>` }))
     : [{ id: "videos", group: "Videos", thumb: `<span class="py">${pyramid()}</span>`, name: "Videos", html: `<section class="slide site vids" id="videos" aria-label="Videos"><div class="cap"><h2>Videos soon</h2><p>The first ones will go up here.</p></div>${pyramid()}</section>` }];
   const items = [
-    ...games.map((g) => ({ id: g.slug, group: "Games", thumb: `<img src="img/${g.image}-800.webp" alt="">`, name: g.title, html: `<section class="slide full" id="${g.slug}" aria-label="${esc(g.title)}"><img class="bg" src="img/${g.image}.webp" alt="${esc(g.alt)}"><div class="cap"><h2>${g.logo ? `<img${g.logoTall ? ` class="tall"` : ""} src="${g.logo}" alt="${esc(g.title)}">` : esc(g.title)}</h2><p>${esc(g.text)}</p><div class="act">${g.url ? `<a class="btn" href="${playLink(g)}">Play</a>` : ""}${g.trailer ? watch(g, "Watch trailer", "btn alt") : ""}${g.status ? `<b class="status">${esc(g.status)}</b>` : ""}<span>${g.facts.filter(([k]) => k !== "Controls").map((f) => esc(f[0] + ": " + f[1]) + (f[2] ? ` <i class="later" title="Not available yet">${esc(f[2])}</i>` : "")).join("<br>")}</span></div></div></section>` })),
+    ...games.map((g) => ({ id: g.slug, group: "Games", thumb: `<img src="img/${g.image}-800.webp" alt="">`, name: g.title, html: `<section class="slide full" id="${g.slug}" aria-label="${esc(g.title)}"><img class="bg" src="img/${g.image}.webp" alt="${esc(g.alt)}"><div class="cap"><h2>${g.logo ? `<img${g.logoTall ? ` class="tall"` : ""} src="${g.logo}" alt="${esc(g.title)}">` : esc(g.title)}</h2><p>${esc(g.text)}</p><div class="act">${g.url ? `<a class="btn" href="${playLink(g)}">Play</a>` : ""}${g.trailer ? watch(g, "Watch trailer", "btn alt") : ""}${installLink(g) ? `<a class="how" href="${installLink(g)}" aria-label="Install ${esc(g.title)} as an app">Install<i> as an app</i></a>` : ""}${g.status ? `<b class="status">${esc(g.status)}</b>` : ""}<span>${g.facts.filter(([k]) => k !== "Controls").map((f) => esc(f[0] + ": " + f[1]) + (f[2] ? ` <i class="later" title="Not available yet">${esc(f[2])}</i>` : "")).join("<br>")}</span></div></div></section>` })),
     ...websites.map((w) => ({ id: "site-" + w.image, group: "Websites", thumb: `<img src="img/${w.image}-800.webp" alt="">`, name: w.title, html: `<section class="slide site" id="site-${w.image}" aria-label="${esc(w.title)}" style="background:${grounds[w.image][0]};color:${grounds[w.image][1]}"><div class="cap"><h2>${esc(w.title)}</h2><p>${esc(w.text)}</p><div class="act"><a class="btn" href="${w.url}">Visit</a></div></div><img class="shot" src="img/${w.image}.webp" alt="The ${esc(w.title)} home page"></section>` })),
     ...videos,
   ];
@@ -46,6 +46,7 @@ body{background:#000;color:#fff}
 .hold.off::before{clip-path:polygon(8% 0,100% 50%,8% 100%)}
 .hold:focus-visible{outline:3px solid #7db2ff}
 .later{font-style:normal;color:#8f8f8f}
+.how i{font-style:normal}.how{flex:none;font-weight:700;font-size:17px;padding:10px 0}
 .status{flex:none;font-weight:800;font-size:20px;line-height:1.2}
 .btn:hover{background:${brand.colors.red};color:#fff}
 button.btn{border:0;cursor:pointer;font-family:inherit}
@@ -98,9 +99,9 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
  .vids .pyramid{height:auto;max-height:42vh;width:100%}
 }
 @media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.about .pyramid{max-height:44vh}.base{display:block}.rail{padding-bottom:4px}.more{display:inline-block;padding:10px var(--gutter) calc(12px + env(safe-area-inset-bottom))}}
-@media(max-width:560px){.full::after{background:linear-gradient(#0009,#0000 16%,#0002 28%,#000b 50%,#000 74%)}.act{flex-wrap:wrap;gap:14px}.act .btn{padding:16px 24px;font-size:18px}.act span{flex-basis:100%}}
+@media(max-width:560px){.full::after{background:linear-gradient(#0009,#0000 16%,#0002 28%,#000b 50%,#000 74%)}.act{flex-wrap:wrap;gap:14px}.how i{display:none}.act .btn{padding:16px 18px;font-size:18px}.act span{flex-basis:100%}}
 @media(max-width:560px) and (max-height:740px){.cap h2 img.tall{height:76px}.act{gap:10px 14px}}
-@media(max-width:374px){.act span{font-size:14px}}
+@media(max-width:374px){.act{gap:10px}.act .btn{padding:15px 12px;font-size:16px}.how{font-size:16px}.act span{font-size:14px}}
 @media(max-height:480px){.more{display:none}.rail h3{display:none}.rail .set button{width:72px}.full .cap p{display:none}.cap h2 img.tall{height:118px}}${hang.css}${acct.css}${tips.css}${walk.css}
 .corner{position:absolute;z-index:3;top:clamp(14px,2vw,28px);right:var(--gutter);display:flex;gap:8px;max-width:calc(100% - var(--gutter)*2 - 168px)}
 .corner .who{position:static;flex:0 1 auto;min-width:0;max-width:46vw}

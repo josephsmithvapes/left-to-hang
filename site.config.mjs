@@ -97,6 +97,7 @@ export const games = [
     // For logos about as tall as they are wide: shows them larger.
     logoTall: true,
     url: "https://pxb.lefttohang.com",
+    app: true, // opens full screen from an icon, so it is on the /install guide
     image: "pxb-duel",
     trailer: { src: "video/pxb-duel-trailer-1.mp4", poster: "video/pxb-duel-trailer-1.webp" },
     alt: "A paintball player sprinting up a green speedball field toward camouflage bunkers, with a crowd in the stands",
