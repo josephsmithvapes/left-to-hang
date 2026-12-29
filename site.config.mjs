@@ -58,6 +58,9 @@ export const about = {
 // The section after About. Sky named the three and made the picture. What it says about them comes from the games.
 export const cast = {
   title: "Meet the cast",
+  // Their names from left to right in the walk. When each comes up is in src/walk.mjs.
+  walk: ["Young Gus", "Icy Mae", "Big Don"],
+  walkAlt: "Young Gus, Icy Mae and Big Don walking up side by side at a paintball field",
   text: "They're in all of our games in some way or another.",
   alt: "Young Gus in a tuxedo, Icy Mae and Big Don laughing over a game of poker on the deck of a yacht",
   people: [

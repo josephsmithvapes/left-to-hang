@@ -3,9 +3,11 @@ const grounds = { somebodystolethat: ["#a81616", "#fff"], "aii-coach": ["#e2e1dc
 import hangman from "../hangman.mjs";
 import account from "../account.mjs";
 import tipWindow from "../tips.mjs";
+import castWalk from "../walk.mjs";
 export default ({ esc, about, cast, brand, games, websites, playLink, logo, logoOneLine, pyramid, accounts, accountScript, tips: tipLinks, tipNote }) => {
   const acct = accounts ? account({ esc, accounts, games: games.filter((g) => g.url) }) : { button: "", html: "", css: "" };
   const tips = tipLinks.paypal || tipLinks.kofi ? tipWindow({ esc, links: tipLinks, note: tipNote }) : { button: "", html: "", css: "", script: "" };
+  const walk = castWalk({ esc, names: cast.walk, alt: cast.walkAlt });
   const hang = hangman({ esc, brand, logo });
   const trailers = games.filter((g) => g.trailer);
   const watch = (g, label, look = "btn") => `<button class="${look}" type="button" data-trailer="${g.trailer.src}" data-poster="${g.trailer.poster}" data-title="${esc(g.title)} trailer">${label}</button>`;
@@ -69,12 +71,12 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 .about p{margin-top:22px;max-width:58ch;font-size:clamp(17px,1.400vw,20px);line-height:1.6}
 .about h2+p{margin-top:32px}
 .about .pyramid{width:100%;height:auto;max-height:62vh}
-.crew{background:#e2e1dc;color:#000;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,104px);align-items:center;padding:clamp(72px,9vw,136px) var(--gutter)}
+.crew{background:#000;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,104px);align-items:center;padding:clamp(72px,9vw,136px) var(--gutter)}
 .crew img{display:block;width:100%;height:auto}
 .crew h2{font:400 clamp(44px,5.600vw,88px)/1.05 Anton,Impact,sans-serif}
 .crew p{margin-top:8px;max-width:50ch;font-size:clamp(17px,1.400vw,20px);line-height:1.6}
 .crew h2+p{margin-top:20px}
-.crew h3{margin-top:28px;font:400 clamp(26px,2.200vw,34px)/1.1 Anton,Impact,sans-serif;color:${brand.colors.red}}
+.crew h3{margin-top:28px;font:400 clamp(26px,2.200vw,34px)/1.1 Anton,Impact,sans-serif}
 @media(max-width:760px){.crew{grid-template-columns:minmax(0,1fr)}}
 .saying{background:#000;padding:clamp(72px,9vw,128px) var(--gutter) clamp(56px,6vw,88px)}
 .saying cite{margin-top:20px;font-size:17px}
@@ -99,7 +101,7 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 @media(max-width:560px){.full::after{background:linear-gradient(#0009,#0000 16%,#0002 28%,#000b 50%,#000 74%)}.act{flex-wrap:wrap;gap:14px}.act .btn{padding:16px 24px;font-size:18px}.act span{flex-basis:100%}}
 @media(max-width:560px) and (max-height:740px){.cap h2 img.tall{height:76px}.act{gap:10px 14px}}
 @media(max-width:374px){.act span{font-size:14px}}
-@media(max-height:480px){.more{display:none}.rail h3{display:none}.rail .set button{width:72px}.full .cap p{display:none}.cap h2 img.tall{height:118px}}${hang.css}${acct.css}${tips.css}
+@media(max-height:480px){.more{display:none}.rail h3{display:none}.rail .set button{width:72px}.full .cap p{display:none}.cap h2 img.tall{height:118px}}${hang.css}${acct.css}${tips.css}${walk.css}
 .corner{position:absolute;z-index:3;top:clamp(14px,2vw,28px);right:var(--gutter);display:flex;gap:8px;max-width:calc(100% - var(--gutter)*2 - 168px)}
 .corner .who{position:static;flex:0 1 auto;min-width:0;max-width:46vw}
 .tip{flex:none;min-height:46px;padding:0 20px;border:0;cursor:pointer;background:${brand.colors.red};color:#fff;font:700 17px/1 var(--text);white-space:nowrap}
@@ -114,6 +116,7 @@ ${items.map((i) => i.html).join("\n")}
 <div class="base"><nav class="rail" aria-label="Main">${groups.map((g) => `<div><h3>${g}${g === "Videos" && !trailers.length ? " soon" : ""}${g === "Games" && games.length > 1 ? `<button class="hold" id="hold" type="button" aria-label="Stop changing games by itself" hidden></button>` : ""}</h3><div class="set">${items.filter((i) => i.group === g).map((i) => `<button data-to="${i.id}" aria-label="${esc(i.name)}">${i.thumb}</button>`).join("")}</div></div>`).join("")}</nav>
 <a class="more" href="#about">About the studio</a><a class="more" href="#hangman">Play hangman</a></div></div>
 <section class="about" id="about"><div><h2>${esc(about.title)}</h2>${about.text.map((t) => `<p>${esc(t)}</p>`).join("")}</div>${pyramid()}</section>
+${walk.html}
 <section class="crew" id="cast"><img src="img/cast.webp" width="1024" height="1024" loading="lazy" alt="${esc(cast.alt)}"><div><h2>${esc(cast.title)}</h2><p>${esc(cast.text)}</p>${cast.people.map(([n, t]) => `<h3>${esc(n)}</h3><p>${esc(t)}</p>`).join("")}</div></section>
 ${hang.html}
 </main>
@@ -168,6 +171,6 @@ ${hang.html}
     }, 100);
   }
 }
-${hang.script}${tips.script}${accounts ? "\n" + accountScript : ""}`,
+${hang.script}${walk.script}${tips.script}${accounts ? "\n" + accountScript : ""}`,
   };
 };
