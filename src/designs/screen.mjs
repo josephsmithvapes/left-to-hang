@@ -4,9 +4,11 @@ import hangman from "../hangman.mjs";
 import account from "../account.mjs";
 import tipWindow from "../tips.mjs";
 import castWalk from "../walk.mjs";
+import donorLines from "../donors.mjs";
 export default ({ esc, about, cast, brand, games, websites, playLink, installLink, logo, logoOneLine, pyramid, accounts, accountScript, tips: tipLinks, tipNote }) => {
   const acct = accounts ? account({ esc, accounts, games: games.filter((g) => g.url) }) : { button: "", html: "", css: "" };
-  const tips = tipLinks.paypal || tipLinks.kofi ? tipWindow({ esc, links: tipLinks, note: tipNote }) : { button: "", html: "", css: "", script: "" };
+  const tips = tipLinks.paypal || tipLinks.kofi ? tipWindow({ esc, links: tipLinks, note: tipNote, shown: !!accounts }) : { button: "", html: "", css: "", script: "" };
+  const donors = accounts && tips.button ? donorLines({ server: accounts }) : { html: "", css: "", script: "" };
   const walk = castWalk({ esc, names: cast.walk, alt: cast.walkAlt });
   const hang = hangman({ esc, brand, logo });
   const trailers = games.filter((g) => g.trailer);
@@ -107,9 +109,9 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 .corner .who{position:static;flex:0 1 auto;min-width:0;max-width:46vw}
 .tip{flex:none;min-height:46px;padding:0 20px;border:0;cursor:pointer;background:${brand.colors.red};color:#fff;font:700 17px/1 var(--text);white-space:nowrap}
 .tip:hover{background:#fff;color:#000}
-@media(max-width:430px){.corner{gap:6px}.corner .who,.tip{padding:0 11px;font-size:16px}}`,
+@media(max-width:430px){.corner{gap:6px}.corner .who,.tip{padding:0 11px;font-size:16px}}${donors.css}`,
     body: `<main><div class="screen">
-${acct.button || tips.button ? `<div class="corner">${tips.button}${acct.button}</div>
+${acct.button || tips.button ? `<div class="corner">${tips.button}${acct.button}${donors.html}</div>
 ` : ""}<div class="deck" id="deck" tabindex="0" role="region" aria-label="Work">
 <a class="brandbar logo" href="#${items[0].id}" aria-label="${esc(brand.name)}">${logoOneLine}</a>
 ${items.map((i) => i.html).join("\n")}
@@ -172,6 +174,6 @@ ${hang.html}
     }, 100);
   }
 }
-${hang.script}${walk.script}${tips.script}${accounts ? "\n" + accountScript : ""}`,
+${hang.script}${walk.script}${tips.script}${donors.script}${accounts ? "\n" + accountScript : ""}`,
   };
 };
