@@ -124,7 +124,7 @@ export default ({ esc, names, alt }) => ({
         busy ||= on && performance.now() - since[k] < DRAWN + 50;
       });
       if (box.top < tall && to <= .995) draw(at, light);
-      if (!started && scrollY > tall * .1 && box.top < tall * 2.5 && box.bottom > -tall) load();
+      if (!started && scrollY > 0 && box.top < tall * 2.5 && box.bottom > -tall) load();
       if (at !== to || busy) run();
     };
     const run = () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } };

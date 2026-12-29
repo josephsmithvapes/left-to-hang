@@ -115,9 +115,9 @@ ${items.map((i) => i.html).join("\n")}
 </div>
 <div class="base"><nav class="rail" aria-label="Main">${groups.map((g) => `<div><h3>${g}${g === "Videos" && !trailers.length ? " soon" : ""}${g === "Games" && games.length > 1 ? `<button class="hold" id="hold" type="button" aria-label="Stop changing games by itself" hidden></button>` : ""}</h3><div class="set">${items.filter((i) => i.group === g).map((i) => `<button data-to="${i.id}" aria-label="${esc(i.name)}">${i.thumb}</button>`).join("")}</div></div>`).join("")}</nav>
 <a class="more" href="#about">About the studio</a><a class="more" href="#hangman">Play hangman</a></div></div>
-<section class="about" id="about"><div><h2>${esc(about.title)}</h2>${about.text.map((t) => `<p>${esc(t)}</p>`).join("")}</div>${pyramid()}</section>
 ${walk.html}
 <section class="crew" id="cast"><img src="img/cast.webp" width="1024" height="1024" loading="lazy" alt="${esc(cast.alt)}"><div><h2>${esc(cast.title)}</h2><p>${esc(cast.text)}</p>${cast.people.map(([n, t]) => `<h3>${esc(n)}</h3><p>${esc(t)}</p>`).join("")}</div></section>
+<section class="about" id="about"><div><h2>${esc(about.title)}</h2>${about.text.map((t) => `<p>${esc(t)}</p>`).join("")}</div>${pyramid()}</section>
 ${hang.html}
 </main>
 <footer class="saying"><blockquote>We must, indeed, all hang together, or most assuredly we shall all hang separately.</blockquote><cite>~B.Franklin</cite></footer>${trailers.length ? `
