@@ -111,7 +111,7 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 .tip:hover{background:#fff;color:#000}
 @media(max-width:430px){.corner{gap:6px}.corner .who,.tip{padding:0 11px;font-size:16px}}${donors.css}`,
     body: `<main><div class="screen">
-${acct.button || tips.button ? `<div class="corner">${tips.button}${acct.button}${donors.html}</div>
+${acct.button || tips.button ? `<div class="corner">${tips.button}${acct.button}</div>${donors.html}
 ` : ""}<div class="deck" id="deck" tabindex="0" role="region" aria-label="Work">
 <a class="brandbar logo" href="#${items[0].id}" aria-label="${esc(brand.name)}">${logoOneLine}</a>
 ${items.map((i) => i.html).join("\n")}

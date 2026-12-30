@@ -1,32 +1,46 @@
-// "Last Donation" and "Top Donor", under the buttons at the top right. The accounts server receives the tips (tips.js in
+// "Last Donation" and "Top Donor", as a ticker in the middle of the top of the first screen. The accounts server receives the tips (tips.js in
 // lth-accounts) and says who they are. The lines stay hidden until there is a tip to show.
 // The page asks again every half minute, but only while somebody is looking and for ten quiet minutes at most: asking
 // keeps a free server awake, and those hours are shared with the games.
 export default ({ server }) => ({
-  html: `<div class="donors" id="donors" hidden><p hidden>Last Donation: <b></b><i></i></p><p hidden>Top Donor: <b></b><i></i></p></div>`,
+  // The line is there twice, one behind the other, so it can run round without a gap. Readers only hear the first.
+  html: `<button class="donors" id="donors" type="button" title="Stop or start the ticker" hidden><span class="run">${[0, 1].map((copy) => `<span class="lap"${copy ? ` aria-hidden="true"` : ""}><span hidden>Last Donation: <b></b></span><span hidden>Top Donor: <b></b></span></span>`).join("")}</span></button>`,
   css: `
-.donors{position:absolute;top:54px;right:0;width:max-content;max-width:calc(100vw - var(--gutter)*2);display:grid;justify-items:end;gap:3px;font-size:15px;line-height:20px;color:#fff}
+.donors{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;z-index:3;top:clamp(20px,2.300vw,34px);left:50%;transform:translateX(-50%);width:min(38vw,600px);overflow:hidden;padding:7px 0;background:#000c;color:#fff;font:500 17px/22px var(--text);white-space:nowrap}
 .donors[hidden],.donors [hidden]{display:none}
-.donors p{display:flex;max-width:100%;margin:0;padding:3px 9px;background:#000c;white-space:nowrap;transition:background .6s}
-.donors p.new{background:#b3122a;transition:none}
-.donors b{font-weight:800;margin-left:.3em;overflow:hidden;text-overflow:ellipsis}.donors i{flex:none;font-style:normal;font-weight:800;white-space:pre}
-@media(max-width:760px){.donors{font-size:13px;line-height:16px;gap:2px}.donors p{padding:1px 6px}}
-@media(max-width:560px) and (max-height:700px){.donors{top:48px}}
-@media(max-width:560px){.corner:has(.pals:not([hidden])) .donors{top:104px}}`,
+.donors:focus-visible{outline:3px solid #7db2ff}
+.donors .run{display:flex;width:max-content;min-width:200%;animation:donors var(--lap,16s) linear infinite}
+.donors:hover .run,.donors.still .run{animation-play-state:paused}
+.donors .lap{flex:1 0 50%;display:flex;justify-content:space-around}
+.donors .lap>span{padding:0 22px;transition:background .6s}
+.donors .new{background:#b3122a;transition:none}
+.donors b{font-weight:800;white-space:pre}
+@keyframes donors{to{transform:translateX(-50%)}}
+@media(max-width:1199px){.donors{top:clamp(66px,calc(2vw + 54px),82px);width:min(100vw - var(--gutter)*2,600px);padding:3px 0;font-size:15px;line-height:20px}}
+/* Signed in on a phone, the Friends button has the right end of that row. */
+@media(max-width:560px){.screen:has(.pals:not([hidden])) .donors{top:78px;left:var(--gutter);transform:none;width:calc(100vw - var(--gutter)*2 - 128px)}}
+@media(prefers-reduced-motion:reduce){.donors{cursor:default}.donors .run{animation:none;width:auto;min-width:0}.donors .lap{flex:1;flex-wrap:wrap;justify-content:center}.donors .lap+.lap{display:none}.donors .lap>span{padding:0 6px;white-space:normal;text-align:center}.donors b{white-space:normal}}`,
   script: `
 {
-  const box = document.getElementById("donors"), rows = [...box.children], KEY = "lth-donors";
+  const box = document.getElementById("donors"), laps = [...box.querySelectorAll(".lap")], KEY = "lth-donors";
   const cost = (d) => " - " + new Intl.NumberFormat("en-US", { style: "currency", currency: d.currency, minimumFractionDigits: d.cents % 100 ? 2 : 0 }).format(d.cents / 100);
   let live = false;
+  // The same pace however long the names are.
+  const pace = () => { const wide = laps[0].getBoundingClientRect().width; if (wide) box.style.setProperty("--lap", (wide / 45).toFixed(1) + "s"); };
   const show = (said) => {
-    [said.last, said.top].forEach((d, i) => {
-      const row = rows[i], [b, money] = row.children, was = b.textContent + money.textContent;
-      row.hidden = !d; b.textContent = d ? d.name : ""; money.textContent = d ? cost(d) : "";
-      const now = b.textContent + money.textContent;
-      if (live && now && now !== was) { row.classList.add("new"); setTimeout(() => row.classList.remove("new"), 4000); }
+    let news = false;
+    for (const lap of laps) [said.last, said.top].forEach((d, i) => {
+      const row = lap.children[i], b = row.firstElementChild, now = d ? d.name + cost(d) : "";
+      if (b.textContent === now && row.hidden === !d) return;
+      row.hidden = !d; b.textContent = now; news = true;
+      if (live && now) { row.classList.add("new"); setTimeout(() => row.classList.remove("new"), 15e3); }
     });
     box.hidden = !said.last && !said.top;
+    if (news) pace();
   };
+  box.addEventListener("click", () => box.classList.toggle("still"));
+  addEventListener("resize", pace);
+  document.fonts?.ready.then(pace);
   // What was there last time, while the server wakes up.
   try { const old = JSON.parse(localStorage.getItem(KEY)); if (old) show(old); } catch {}
   let busy = false, timer, moved = Date.now();
